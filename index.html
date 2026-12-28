@@ -1,551 +1,357 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مرحباً بكم في لعبة أسامر عبدالله // Golf GTD</title>
-  <style>
-    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-    body {
-      margin: 0; overflow: hidden; background: #141c24;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
-      color: #fff;
-    }
-    canvas { display: block; width: 100vw; height: 100vh; }
-
-    /* واجهة HUD بنفس توزيع التصويرة */
-    #hud {
-      position: fixed; inset: 0; pointer-events: none;
-      display: flex; flex-direction: column; justify-content: space-between; padding: 14px;
-    }
-    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
-
-    .minimap-box {
-      width: 122px; background: rgba(10, 15, 22, 0.78);
-      border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 6px;
-    }
-    #minimap { width: 100%; height: 76px; display: block; border-radius: 4px; background: #1b2632; }
-    .zone-label { font-size: 10px; color: #cbd5e1; margin-top: 4px; text-align: center; }
-
-    .radio-bar {
-      pointer-events: auto; display: flex; align-items: center; gap: 6px;
-      background: rgba(10, 15, 22, 0.82); border: 1px solid rgba(255,255,255,0.2);
-      padding: 6px 10px; border-radius: 8px;
-    }
-    select, .file-btn {
-      background: #1e293b; color: #fff; border: 1px solid #475569;
-      border-radius: 6px; padding: 5px 8px; font-size: 11px; outline: none;
-    }
-
-    .score-box {
-      background: rgba(10, 15, 22, 0.8); border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 8px; padding: 8px 12px; text-align: left; min-width: 155px;
-    }
-    .score-val { font-size: 18px; font-weight: 900; color: #38bdf8; }
-    .score-bar { width: 100%; height: 7px; background: #1e293b; border-radius: 4px; overflow: hidden; margin: 5px 0; }
-    .score-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38bdf8, #fbbf24); }
-    .meta-small { font-size: 11px; color: #e2e8f0; }
-
-    #warning {
-      position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
-      background: rgba(220, 38, 38, 0.9); padding: 6px 16px; border-radius: 20px;
-      font-size: 12px; font-weight: 800; display: none;
-    }
-
-    .bottom-hud {
-      display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; width: 100%;
-    }
-
-    /* عداد السرعة و RPM و Vitesse */
-    .cluster {
-      width: 132px; height: 132px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(15,23,42,0.92) 56%, rgba(2,132,199,0.22) 100%);
-      border: 2px solid rgba(56,189,248,0.65);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 0 22px rgba(0,0,0,0.55); flex-shrink: 0;
-    }
-    .speed-big { font-size: 30px; font-weight: 900; line-height: 1; }
-    .unit { font-size: 10px; color: #94a3b8; margin-top: 2px; }
-    .gear-rpm { font-size: 11px; color: #fbbf24; margin-top: 5px; font-weight: 700; }
-    .nitro-mini { width: 76px; height: 5px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-top: 5px; }
-    .nitro-mini-fill { width: 100%; height: 100%; background: #38bdf8; }
-
-    .controls { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; justify-content: flex-end; }
-    .steer-group, .pedal-group { display: flex; gap: 8px; pointer-events: auto; }
-    .ctrl-btn {
-      width: 62px; height: 62px; border-radius: 14px;
-      background: rgba(15, 23, 42, 0.78); border: 2px solid rgba(255,255,255,0.28);
-      color: #fff; font-size: 13px; font-weight: 800;
-      display: grid; place-items: center; touch-action: manipulation;
-    }
-    .ctrl-btn.active { background: rgba(56,189,248,0.45); border-color: #38bdf8; }
-    #btn-nitro { border-color: #38bdf8; color: #7dd3fc; }
-    #btn-brake { border-color: #f87171; color: #fecaca; }
-    #btn-gas { border-color: #4ade80; color: #bbf7d0; height: 76px; }
-
-    .dev-corner {
-      position: fixed; bottom: 6px; right: 14px; font-size: 10px;
-      color: rgba(255,255,255,0.75); letter-spacing: 0.4px; pointer-events: none;
-    }
-
-    /* شاشة البداية */
-    #start-screen {
-      position: fixed; inset: 0; z-index: 25;
-      background: linear-gradient(160deg, rgba(10,15,24,0.95), rgba(22,36,52,0.92));
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 20px;
-    }
-    .badge {
-      border: 1px solid #38bdf8; color: #38bdf8; padding: 4px 14px;
-      border-radius: 20px; font-size: 12px; font-weight: 800; margin-bottom: 10px;
-    }
-    #start-screen h1 { margin: 0 0 6px; font-size: 25px; }
-    .dev-title { color: #fbbf24; font-weight: 800; margin-bottom: 14px; font-size: 15px; }
-    .desc {
-      max-width: 440px; font-size: 13px; line-height: 1.7; color: #cbd5e1;
-      background: rgba(255,255,255,0.06); padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;
-    }
-    .picker { width: 290px; margin-bottom: 18px; text-align: right; }
-    .picker label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
-    .picker select { width: 100%; padding: 8px; font-size: 12px; }
-    #play-btn {
-      padding: 13px 38px; font-size: 17px; font-weight: 900; border: none; border-radius: 12px;
-      background: linear-gradient(90deg, #0284c7, #38bdf8); color: #04101c; cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>كلمات متقاطعة في الجزائر - الجزائر العاصمة</title>
+<style>
+:root{--bg:#09090f;--card:#13131f;--card2:#1c1c2d;--gold:#f5b942;--purple:#8b5cf6;--ok:#10b981;--muted:#9ca3af}
+*{box-sizing:border-box;user-select:none;font-family:Tahoma,Segoe UI,sans-serif}
+body{margin:0;background:radial-gradient(circle at top,#1c1336,var(--bg) 55%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+#splash{position:fixed;inset:0;background:radial-gradient(circle at top,#28174f,#08080e 72%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:100}
+.tag{background:rgba(139,92,246,.2);border:1px solid var(--purple);color:#e9d5ff;padding:6px 16px;border-radius:999px;font-size:13px;margin-bottom:14px}
+#splash h1{margin:0 0 10px;color:var(--gold);font-size:1.6rem;line-height:1.45;max-width:430px}
+.dev{color:#ddd6fe;font-weight:700;margin-bottom:14px;font-size:1rem}
+#splash p{color:var(--muted);max-width:390px;line-height:1.65;margin:0 0 24px;font-size:.95rem}
+.btn{background:linear-gradient(135deg,var(--gold),#d97706);color:#09090f;border:0;padding:13px 30px;border-radius:14px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 10px 26px rgba(245,185,66,.25)}
+.btn-ghost{background:var(--card2);color:#e5e7eb;border:1px solid #353552;padding:8px 13px;border-radius:10px;font-size:.8rem;cursor:pointer}
+header,nav,.info,.clues,.controls,footer{width:100%;max-width:500px}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(19,19,31,.94);border-bottom:1px solid #26263a}
+.h-actions{display:flex;gap:7px;align-items:center}
+.coins{background:#241e12;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:999px;font-weight:700;font-size:.88rem}
+nav{display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
+.pill{padding:6px 11px;border-radius:11px;background:var(--card);border:1px solid #28283d;color:var(--muted);font-size:.8rem;white-space:nowrap;cursor:pointer}
+.pill.active{border-color:var(--gold);color:var(--gold);background:rgba(245,185,66,.1);font-weight:700}
+.pill.done{border-color:var(--ok);color:var(--ok)}
+.pill.lock{opacity:.42;cursor:not-allowed}
+.info{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;font-size:.84rem}
+.dom{background:rgba(139,92,246,.2);color:#ede9fe;padding:3px 10px;border-radius:8px;font-weight:700}
+.grid-wrap{width:100%;max-width:500px;padding:4px 14px;overflow-x:auto;display:flex;justify-content:center}
+#grid{display:grid;gap:3px;background:var(--card);padding:8px;border-radius:15px;border:1px solid #26263a}
+.cell{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.empty{background:transparent}
+.act{background:var(--card2);border:1px solid #3c3c58;color:transparent}
+.rev{background:linear-gradient(135deg,var(--purple),#5b21b6);border-color:#c4b5fd;color:#fff}
+.hint{background:#2a2213;border-color:var(--gold);color:var(--gold)}
+.clues{padding:4px 14px}
+.cluesBox{background:var(--card);border:1px solid #26263a;border-radius:14px;padding:8px 12px;font-size:.82rem;max-height:175px;overflow-y:auto}
+.clue{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #252538}
+.clue:last-child{border:0}
+.clue.done{color:var(--ok);text-decoration:line-through}
+#word{min-height:30px;margin:6px 0;padding:2px 16px;border-radius:999px;background:rgba(139,92,246,.22);border:1px solid var(--purple);font-weight:700;font-size:17px;opacity:0;transition:opacity .15s}
+#word.show{opacity:1}
+.controls{display:flex;justify-content:space-around;align-items:center;padding:4px 14px 12px}
+.tool{width:50px;height:50px;border-radius:50%;background:var(--card2);border:1px solid #383854;color:var(--gold);font-size:18px;cursor:pointer}
+#wheel{position:relative;width:206px;height:206px;border-radius:50%;background:radial-gradient(circle,#1b1b2c,#11111b);border:2px solid #2f2f49;touch-action:none}
+canvas{position:absolute;inset:0;pointer-events:none}
+.node{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#25253a;border:2px solid #444468;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2}
+.node.sel{background:var(--gold);color:#09090f;border-color:#fff}
+footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:120}
+.modal{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:22px;text-align:center;max-width:340px;width:100%}
+.modal p{color:#d1d5db;line-height:1.65;font-size:.92rem}
+</style>
 </head>
 <body>
 
-  <div id="start-screen">
-    <div class="badge">GOLF GTD // LES EUCALYPTUS ZIG-ZAG</div>
-    <h1>مرحباً بكم في لعبة أسامر عبدالله</h1>
-    <div class="dev-title">المطور: أسامر عبدالله</div>
-    <div class="desc">
-      • حي الكاليتوس ببنايات وشرفات وأشجار سرو ونخيل مع مسار زيك زاغ صعب جداً.<br>
-      • أعلى سكور هو <strong>1000</strong> ويحتاج <strong>30 دقيقة</strong> من القيادة النظيفة بدون خروج عن المسار.
-    </div>
-    <div class="picker">
-      <label>اختر الموسيقى:</label>
-      <select id="start-song">
-        <option value="totorina">ديدين كلاش - توتورينا (إيقاع راب جزائري)</option>
-        <option value="blabik">راي جزائري - بلا بيك عمري والله ما نشوف</option>
-        <option value="rai2">راي جزائري - سهرة وهرانية</option>
-        <option value="none">بدون أغنية (صامت - صوت المحرك فقط)</option>
-      </select>
-    </div>
-    <button id="play-btn">ابدأ اللعبة</button>
+<div id="splash">
+  <div class="tag">الجزائر العاصمة • 15 بلدية • 75 سؤالاً</div>
+  <h1>مرحبا بكم في كلمات متقاطعة في الجزائر للجزائر العاصمة</h1>
+  <div class="dev">من تطوير أسامر عبدالله</div>
+  <p>انطلق من بلدية <strong>الكاليتوس</strong> وتدرج في الصعوبة نحو <strong>القصبة</strong> (5 أسئلة في كل بلدية: الرياضة، الدين، البيئة).</p>
+  <button class="btn" onclick="start()">ابدأ اللعب من الكاليتوس</button>
+</div>
+
+<header>
+  <div>
+    <div style="font-weight:700;font-size:.94rem;color:var(--gold)">كلمات متقاطعة - العاصمة</div>
+    <div style="font-size:.74rem;color:#c4b5fd">من تطوير أسامر عبدالله</div>
   </div>
+  <div class="h-actions">
+    <div class="coins">🪙 <span id="coins">80</span></div>
+    <button class="btn-ghost" id="sndBtn" onclick="toggleSound()">🔊</button>
+    <button class="btn-ghost" onclick="openInfo()">عن المطور</button>
+  </div>
+</header>
 
-  <div id="warning">تحذير: خرجت عن المسار! السكور ينقص</div>
+<nav id="nav"></nav>
+<div class="info"><span id="diff"></span><span class="dom" id="dom"></span></div>
+<div class="grid-wrap"><div id="grid"></div></div>
+<div class="clues"><div class="cluesBox" id="clues"></div></div>
+<div id="word"></div>
 
-  <div id="hud">
-    <div class="top-bar">
-      <div class="minimap-box">
-        <canvas id="minimap" width="110" height="76"></canvas>
-        <div class="zone-label">الكاليتوس • الجزائر</div>
-      </div>
+<div class="controls">
+  <button class="tool" title="خلط الحروف" onclick="shuffle()">🔀</button>
+  <div id="wheel"><canvas id="cv" width="206" height="206"></canvas></div>
+  <button class="tool" title="كشف حرف (15 عملة)" onclick="hint()">💡</button>
+</div>
 
-      <div class="radio-bar">
-        <select id="ingame-song">
-          <option value="totorina">ديدين كلاش - توتورينا</option>
-          <option value="blabik">بلا بيك عمري والله ما نشوف</option>
-          <option value="rai2">راي جزائري - سهرة وهرانية</option>
-          <option value="none">بدون أغنية (صامت)</option>
-        </select>
-        <label class="file-btn">MP3
-          <input type="file" id="custom-mp3" accept="audio/*" style="display:none">
-        </label>
-      </div>
+<footer>من تطوير أسامر عبدالله • الرياضة • الدين • البيئة</footer>
 
-      <div class="score-box">
-        <div>SCORE: <span class="score-val" id="score">0.0</span> / 1000</div>
-        <div class="score-bar"><div class="score-fill" id="score-fill"></div></div>
-        <div class="meta-small">الوقت: <span id="timer">00:00</span> / 30:00</div>
-      </div>
-    </div>
+<div class="overlay" id="win">
+  <div class="modal">
+    <h3 id="wTitle" style="color:var(--gold);margin-top:0"></h3>
+    <p id="wMsg"></p>
+    <button class="btn" onclick="next()">البلدية التالية</button>
+  </div>
+</div>
 
-    <div class="bottom-hud">
-      <div class="cluster">
-        <div class="speed-big" id="speed">0</div>
-        <div class="unit">KM/H</div>
-        <div class="gear-rpm">GEAR <span id="gear">1</span> • <span id="rpm">1000</span> RPM</div>
-        <div class="nitro-mini"><div class="nitro-mini-fill" id="nitro-fill"></div></div>
-      </div>
-
-      <div class="controls">
-        <div class="steer-group">
-          <button class="ctrl-btn" id="btn-right">يمين</button>
-          <button class="ctrl-btn" id="btn-left">يسار</button>
-        </div>
-        <div class="pedal-group">
-          <button class="ctrl-btn" id="btn-nitro">NITRO</button>
-          <button class="ctrl-btn" id="btn-brake">فرامل</button>
-          <button class="ctrl-btn" id="btn-gas">بنزين</button>
-        </div>
-      </div>
+<div class="overlay" id="infoModal">
+  <div class="modal">
+    <h3 style="color:var(--gold);margin-top:0">كلمات متقاطعة في الجزائر</h3>
+    <p><strong>المنطقة:</strong> الجزائر العاصمة (15 بلدية من الكاليتوس إلى القصبة)<br><strong>من تطوير:</strong> أسامر عبدالله<br><strong>المحتوى:</strong> 5 أسئلة لكل بلدية في الرياضة والدين والبيئة</p>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-ghost" onclick="resetGame()">إعادة ضبط التقدم</button>
+      <button class="btn" style="padding:9px 20px" onclick="closeInfo()">إغلاق</button>
     </div>
   </div>
+</div>
 
-  <div class="dev-corner">المطور: أسامر عبدالله</div>
-  <audio id="mp3-player" loop></audio>
+<script>
+// صوت خفيف عبر Web Audio API بدون أي ملفات خارجية
+let audioCtx=null, soundOn=true;
+function tone(freq,dur,type="sine",gainVal=0.06){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(gainVal,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(_){}
+}
+function toggleSound(){soundOn=!soundOn;sndBtn.textContent=soundOn?"🔊":"🔇";if(soundOn)tone(660,.08);}
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-    // ================= الصوت والموسيقى =================
-    let audioCtx = null, musicInterval = null, currentTrack = 'totorina';
-    const mp3Player = document.getElementById('mp3-player');
-    const tracks = {
-      totorina: { tempo: 135, notes: [146.83, 146.83, 174.61, 164.81, 130.81, 146.83, 110.00, 130.81], bass: [73.42, 73.42, 87.31, 65.41], wave: 'sawtooth' },
-      blabik:   { tempo: 105, notes: [220.00, 246.94, 261.63, 293.66, 261.63, 246.94, 220.00, 196.00], bass: [110.00, 98.00, 87.31, 82.41], wave: 'triangle' },
-      rai2:     { tempo: 112, notes: [196.00, 220.00, 246.94, 261.63, 246.94, 220.00, 196.00, 174.61], bass: [98.00, 87.31, 73.42, 98.00], wave: 'sine' }
-    };
+// 15 بلدية، كل بلدية فيها 5 كلمات متقاطعة (أفقية/عمودية) مضبوطة التقاطع
+const S=[
+  {c:"الكاليتوس",d:"1/15 سهل جداً",m:"⚽ الرياضة",r:7,k:7,l:["هـ","د","ف","و","ز","ك","أ","س","م","ر","ى","ل","ع","ب"],w:[
+    {w:"هدف",q:"تسجيل الكرة داخل المرمى",r:1,c:1,dir:"h"},
+    {w:"فوز",q:"الانتصار في المباراة",r:1,c:3,dir:"v"},
+    {w:"كأس",q:"جائزة بطل الدورة",r:3,c:1,dir:"h"},
+    {w:"مرمى",q:"إطار تسجيل الأهداف",r:1,c:1,dir:"v"},
+    {w:"ملعب",q:"ميدان إجراء اللقاءات",r:5,c:1,dir:"h"}
+  ]},
+  {c:"الحراش",d:"2/15 سهل",m:"🕌 الدين",r:7,k:7,l:["ص","و","م","س","ج","د","ز","ك","ا","ة","ق","ر","ن"],w:[
+    {w:"صوم",q:"الركن الرابع في رمضان",r:1,c:2,dir:"h"},
+    {w:"مسجد",q:"بيت الصلاة الجماعية",r:1,c:4,dir:"v"},
+    {w:"سجود",q:"أقرب حال العبد لربه",r:3,c:2,dir:"h"},
+    {w:"قرآن",q:"كتاب الله المنزل",r:1,c:2,dir:"v"},
+    {w:"زكاة",q:"حق الفقراء الواجب",r:5,c:2,dir:"h"}
+  ]},
+  {c:"براقي",d:"3/15 سهل/متوسط",m:"🌿 البيئة",r:7,k:7,l:["ش","م","س","ا","ء","هـ","و","غ","ب","ة","ت","ر"],w:[
+    {w:"شمس",q:"مصدر الضوء الطبيعي",r:1,c:1,dir:"h"},
+    {w:"ماء",q:"أساس الحياة على الأرض",r:1,c:2,dir:"v"},
+    {w:"هواء",q:"الغلاف الغازي للتنفس",r:3,c:1,dir:"h"},
+    {w:"غابة",q:"تجمع كثيف للأشجار",r:1,c:1,dir:"v"},
+    {w:"تربة",q:"طبقة نمو الجذور",r:5,c:1,dir:"h"}
+  ]},
+  {c:"بئر توتة",d:"4/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ح","ك","م","ر","ض","ل","ق","ب","ت","د","ي"],w:[
+    {w:"حكم",q:"يدير المباراة بالقانون",r:1,c:2,dir:"h"},
+    {w:"مرض",q:"سبب غياب اللاعب",r:1,c:4,dir:"v"},
+    {w:"تدريب",q:"تحضير بدني وفني",r:3,c:1,dir:"h"},
+    {w:"لقب",q:"تتويج نهاية الموسم",r:1,c:2,dir:"v"},
+    {w:"بدني",q:"جانب اللياقة والقوة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"باب علي",d:"5/15 متوسط",m:"🕌 الدين",r:7,k:7,l:["ق","ل","ب","ر","ح","م","ة","ن","و","إ","س","ا"],w:[
+    {w:"قلب",q:"محل الإيمان والتقوى",r:1,c:1,dir:"h"},
+    {w:"بر",q:"إحسان وطاعة شاملة",r:1,c:3,dir:"v"},
+    {w:"رحمة",q:"صفة من صفات الله",r:3,c:1,dir:"h"},
+    {w:"إحسان",q:"إتقان العبادة والعمل",r:1,c:1,dir:"v"},
+    {w:"سنة",q:"هدي النبي ﷺ",r:5,c:1,dir:"h"}
+  ]},
+  {c:"القبة",d:"6/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ل","ق","ب","ط","هـ","ج","و","م","ن","ا","ف","س"],w:[
+    {w:"لقب",q:"تتويج البطولة",r:1,c:2,dir:"h"},
+    {w:"بطل",q:"متصدر النهائي",r:1,c:4,dir:"v"},
+    {w:"هجوم",q:"خط الضغط وتسجيل الأهداف",r:3,c:1,dir:"h"},
+    {w:"منافس",q:"خصم في البطولة",r:1,c:2,dir:"v"},
+    {w:"دفاع",q:"حماية المرمى",r:5,c:1,dir:"h"}
+  ]},
+  {c:"حسين داي",d:"7/15 متوسط/صعب",m:"🌿 البيئة",r:7,k:7,l:["ب","ح","ر","م","د","س","ا","ح","ل","ت","ن","ظ","ي","ف"],w:[
+    {w:"بحر",q:"يحد الساحل شمالاً",r:1,c:1,dir:"h"},
+    {w:"ردم",q:"طمر يضر الساحل",r:1,c:3,dir:"v"},
+    {w:"ساحل",q:"شريط التماس مع البحر",r:3,c:1,dir:"h"},
+    {w:"نظيف",q:"خالٍ من النفايات",r:1,c:1,dir:"v"},
+    {w:"موج",q:"حركة مياه البحر",r:5,c:1,dir:"h"}
+  ]},
+  {c:"باب الواد",d:"8/15 صعب",m:"🕌 الدين",r:7,k:7,l:["ت","و","ب","ة","ر","ذ","ك","ر","ص","ب","ي","ق","ن"],w:[
+    {w:"توبة",q:"رجوع صادق إلى الله",r:1,c:1,dir:"h"},
+    {w:"بر",q:"إحسان شامل",r:1,c:3,dir:"v"},
+    {w:"ذكر",q:"تسبيح واستحضار القلب",r:3,c:1,dir:"h"},
+    {w:"صبر",q:"ثبات عند الابتلاء",r:1,c:1,dir:"v"},
+    {w:"يقين",q:"طمأنينة الإيمان",r:5,c:1,dir:"h"}
+  ]},
+  {c:"المحمدية",d:"9/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["ت","و","ا","ز","ن","ب","ط","ع","م","ل","ي","ء"],w:[
+    {w:"توازن",q:"اتزان النظام البيئي",r:1,c:1,dir:"h"},
+    {w:"نبات",q:"منتج للأكسجين",r:1,c:5,dir:"v"},
+    {w:"طاقة",q:"قدرة تشغيل مستدامة",r:3,c:1,dir:"h"},
+    {w:"بيئي",q:"مرتبط بالوسط الطبيعي",r:1,c:1,dir:"v"},
+    {w:"عالم",q:"محيط الكائنات الحية",r:5,c:1,dir:"h"}
+  ]},
+  {c:"سحاولة",d:"10/15 صعب",m:"⚽ الرياضة",r:7,k:7,l:["ر","ي","ا","ض","ة","أ","ء","ت","ح","د","ع","ز","م"],w:[
+    {w:"رياضة",q:"نشاط بدني وعقلي",r:1,c:1,dir:"h"},
+    {w:"أداء",q:"مستوى اللاعب",r:1,c:3,dir:"v"},
+    {w:"تحدي",q:"مواجهة صعبة في الميدان",r:3,c:1,dir:"h"},
+    {w:"عزم",q:"إصرار على الفوز",r:1,c:1,dir:"v"},
+    {w:"روح",q:"حماس جماعي",r:5,c:1,dir:"h"}
+  ]},
+  {c:"بوزريعة",d:"11/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["غ","ا","ب","ة","ت","ر","ح","م","ي","ة","ظ","ل"],w:[
+    {w:"غابة",q:"درع ضد التصحر",r:1,c:1,dir:"h"},
+    {w:"تراب",q:"مكون للغطاء النباتي",r:1,c:3,dir:"v"},
+    {w:"حماية",q:"صون الموارد الطبيعية",r:3,c:1,dir:"h"},
+    {w:"ظل",q:"تلطيف حرارة الجو",r:1,c:1,dir:"v"},
+    {w:"أرض",q:"موطن الحياة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"المدنية",d:"12/15 صعب جداً",m:"🕌 الدين",r:7,k:7,l:["أ","م","ا","ن","ة","و","ر","ع","د","ل","ح","ق"],w:[
+    {w:"أمانة",q:"مسؤولية أخلاقية عظيمة",r:1,c:1,dir:"h"},
+    {w:"نور",q:"هداية وبصيرة",r:1,c:4,dir:"v"},
+    {w:"عدل",q:"إنصاف بين الناس",r:3,c:1,dir:"h"},
+    {w:"حق",q:"ثابت لا يتغير",r:1,c:1,dir:"v"},
+    {w:"صدق",q:"مطابقة القول للواقع",r:5,c:1,dir:"h"}
+  ]},
+  {c:"الأبيار",d:"13/15 صعب جداً",m:"⚽ الرياضة",r:7,k:7,l:["ت","ك","ي","أ","س","ن","ض","ب","ا","ط","ل","ع"],w:[
+    {w:"تكتيك",q:"خطة المدرب الذكية",r:1,c:1,dir:"h"},
+    {w:"كأس",q:"لقب إقصائي",r:1,c:5,dir:"v"},
+    {w:"ضغط",q:"افتكاك مبكر للكرة",r:3,c:1,dir:"h"},
+    {w:"بطل",q:"متوج باللقب",r:1,c:1,dir:"v"},
+    {w:"لعب",q:"ممارسة رياضية",r:5,c:1,dir:"h"}
+  ]},
+  {c:"بولوغين",d:"14/15 صعب جداً",m:"🌿 البيئة",r:7,k:7,l:["ت","ن","و","ع","ي","م","ا","خ","ب","ح","ر"],w:[
+    {w:"تنوع",q:"غنى الكائنات الحية",r:1,c:1,dir:"h"},
+    {w:"عين",q:"منبع مائي طبيعي",r:1,c:4,dir:"v"},
+    {w:"مناخ",q:"نمط الطقس طويل الأمد",r:3,c:1,dir:"h"},
+    {w:"بحر",q:"مسطح مائي مالح",r:1,c:1,dir:"v"},
+    {w:"هواء",q:"عنصر التنفس",r:5,c:1,dir:"h"}
+  ]},
+  {c:"القصبة",d:"15/15 الختام",m:"🕌 الدين",r:7,k:8,l:["ا","س","ت","ق","ا","م","ة","ج","د","إ","خ","ل","ص"],w:[
+    {w:"استقامة",q:"الثبات على الحق",r:1,c:1,dir:"h"},
+    {w:"مجد",q:"رفعة خالدة",r:1,c:6,dir:"v"},
+    {w:"إخلاص",q:"تجريد العمل لله",r:3,c:1,dir:"h"},
+    {w:"أمل",q:"حسن ظن بالله",r:1,c:1,dir:"v"},
+    {w:"تقوى",q:"خشية الله ومراقبته",r:5,c:1,dir:"h"}
+  ]}
+];
 
-    function playTrack(name) {
-      currentTrack = name;
-      mp3Player.pause();
-      if (musicInterval) clearInterval(musicInterval);
-      if (name === 'none') return;
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const t = tracks[name];
-      if (!t) return;
-      let step = 0;
-      musicInterval = setInterval(() => {
-        if (currentTrack === 'none' || !gameRunning) return;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = t.wave;
-        osc.frequency.setValueAtTime(t.notes[step % t.notes.length], now);
-        gain.gain.setValueAtTime(0.055, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.23);
-        if (step % 2 === 0) {
-          const bOsc = audioCtx.createOscillator();
-          const bGain = audioCtx.createGain();
-          bOsc.type = 'sine';
-          bOsc.frequency.setValueAtTime(t.bass[(step / 2) % t.bass.length], now);
-          bOsc.frequency.exponentialRampToValueAtTime(38, now + 0.18);
-          bGain.gain.setValueAtTime(0.13, now);
-          bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-          bOsc.connect(bGain); bGain.connect(audioCtx.destination);
-          bOsc.start(now); bOsc.stop(now + 0.21);
-        }
-        step++;
-      }, (60 / t.tempo / 2) * 1000);
+// بناء الشبكة مع فحص تلقائي لمنع أي تعارض بين الحروف
+function buildStageGrid(stage){
+  const map={};
+  const validWords=[];
+  for(const item of stage.w){
+    const coords=[];
+    let conflict=false;
+    for(let j=0;j<item.w.length;j++){
+      const r=item.dir==="v"?item.r+j:item.r;
+      const c=item.dir==="h"?item.c+j:item.c;
+      const ch=item.w[j];
+      const key=r+","+c;
+      if(map[key] && map[key]!==ch){ conflict=true; break; }
+      coords.push([r,c,ch]);
     }
-
-    document.getElementById('custom-mp3').addEventListener('change', e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      if (musicInterval) clearInterval(musicInterval);
-      currentTrack = 'custom';
-      mp3Player.src = URL.createObjectURL(f);
-      mp3Player.play();
-    });
-
-    // ================= المشهد والإضاءة النهارية =================
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x9fc5e0);
-    scene.fog = new THREE.FogExp2(0xa8cae3, 0.0052);
-
-    const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.1, 400);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    document.body.appendChild(renderer.domElement);
-
-    scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x4b5563, 1.05));
-    const sun = new THREE.DirectionalLight(0xfffbeb, 1.35);
-    sun.position.set(70, 120, 50);
-    sun.castShadow = true;
-    scene.add(sun);
-
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(3200, 3200),
-      new THREE.MeshStandardMaterial({ color: 0x5c6654, roughness: 0.9 })
-    );
-    ground.rotation.x = -Math.PI / 2;
-    ground.receiveShadow = true;
-    scene.add(ground);
-
-    // ================= مسار الزيك زاغ الصعب =================
-    const roadPoints = [];
-    const totalSegments = 280;
-    const stepZ = 16;
-    let curX = 0;
-    for (let i = 0; i < totalSegments; i++) {
-      if (i > 4) curX = Math.sin(i * 0.45) * 30 + Math.cos(i * 0.21) * 36;
-      roadPoints.push(new THREE.Vector3(curX, 0.03, -i * stepZ));
+    if(!conflict){
+      coords.forEach(([r,c,ch])=>map[r+","+c]=ch);
+      validWords.push({...item,p:coords.map(([r,c])=>[r,c])});
     }
+  }
+  return {map,validWords};
+}
 
-    const roadWidth = 9.6;
-    const roadMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.45 });
-    const curbRed = new THREE.MeshBasicMaterial({ color: 0xdc2626 });
-    const curbWhite = new THREE.MeshBasicMaterial({ color: 0xf1f5f9 });
+const KEY="alger_cw_assameur_v2";
+let st=JSON.parse(localStorage.getItem(KEY))||{cur:0,ul:0,c:80};
+let found=[],wl=[],sel=[],drag=false,pts=[],currentWords=[];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const start=()=>{tone(523,.1);splash.style.display="none";load(st.cur);};
+const openInfo=()=>infoModal.style.display="flex";
+const closeInfo=()=>infoModal.style.display="none";
 
-    for (let i = 0; i < roadPoints.length - 1; i++) {
-      const p1 = roadPoints[i], p2 = roadPoints[i + 1];
-      const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
-      const dist = p1.distanceTo(p2);
-      const angle = Math.atan2(p2.x - p1.x, p2.z - p1.z);
+function resetGame(){
+  st={cur:0,ul:0,c:80};
+  save();closeInfo();load(0);
+}
 
-      const seg = new THREE.Mesh(new THREE.BoxGeometry(roadWidth, 0.06, dist + 1.2), roadMat);
-      seg.position.copy(mid); seg.rotation.y = angle; seg.receiveShadow = true;
-      scene.add(seg);
+function navRender(){
+  nav.innerHTML="";
+  S.forEach((x,i)=>{
+    const d=document.createElement("div");
+    d.className="pill"+(i===st.cur?" active":i<st.ul?" done":i>st.ul?" lock":"");
+    d.textContent=(i>st.ul?"🔒":i<st.ul?"✅":"📍")+" "+(i+1)+"."+x.c;
+    d.onclick=()=>{if(i<=st.ul){st.cur=i;save();load(i);}};
+    nav.appendChild(d);
+  });
+  nav.children[st.cur]?.scrollIntoView({behavior:"smooth",inline:"center"});
+}
 
-      const cMat = i % 2 === 0 ? curbRed : curbWhite;
-      [-1, 1].forEach(side => {
-        const curb = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.22, dist + 0.5), cMat);
-        curb.position.set(mid.x + side * Math.cos(angle) * (roadWidth / 2), 0.11, mid.z - side * Math.sin(angle) * (roadWidth / 2));
-        curb.rotation.y = angle;
-        scene.add(curb);
-      });
-    }
+function load(i){
+  const x=S[i];found=[];sel=[];coins.textContent=st.c;diff.textContent=x.d;dom.textContent=x.m;
+  navRender();
+  const {map,validWords}=buildStageGrid(x);
+  currentWords=validWords;
+  grid.style.gridTemplateColumns=`repeat(${x.k},30px)`;grid.innerHTML="";
+  for(let r=0;r<x.r;r++)for(let c=0;c<x.k;c++){
+    const e=document.createElement("div");e.id=`g_${r}_${c}`;
+    if(map[r+","+c]){e.className="cell act";e.textContent=map[r+","+c];}else e.className="cell empty";
+    grid.appendChild(e);
+  }
+  clues.innerHTML=currentWords.map(w=>`<div class="clue" id="q_${encodeURIComponent(w.w)}"><span>• ${w.q} (${w.w.length})</span><span>؟</span></div>`).join("");
+  const needed=new Set(currentWords.flatMap(w=>w.w.split("")));
+  wl=[...new Set([...x.l,...needed])].sort(()=>Math.random()-.5);
+  wheelRender();
+}
 
-    // ================= بنايات الكاليتوس + شرفات + سرو ونخيل =================
-    const bColors = [0xd6cfc2, 0xc8c0b4, 0xb8afa2, 0xdfd8cc, 0x9fa8b0];
-    const winMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2, metalness: 0.8 });
-    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033 });
-    const cypressMat = new THREE.MeshStandardMaterial({ color: 0x2f4f33 });
+function wheelRender(){
+  wheel.querySelectorAll(".node").forEach(n=>n.remove());pts=[];
+  for(let i=0;i<wl.length;i++){
+    const a=2*Math.PI*i/wl.length-Math.PI/2,x=103+74*Math.cos(a),y=103+74*Math.sin(a);
+    pts.push({x,y});
+    const n=document.createElement("div");n.className="node";n.style.left=x+"px";n.style.top=y+"px";n.textContent=wl[i];wheel.appendChild(n);
+  }
+  lines();
+}
 
-    for (let i = 2; i < roadPoints.length - 2; i += 2) {
-      const p = roadPoints[i];
-      const next = roadPoints[i + 1];
-      const angle = Math.atan2(next.x - p.x, next.z - p.z);
+function lines(p){
+  const ctx=cv.getContext("2d");ctx.clearRect(0,0,206,206);if(!sel.length)return;
+  ctx.strokeStyle="#f5b942";ctx.lineWidth=6;ctx.lineCap="round";ctx.beginPath();
+  sel.forEach((i,j)=>j?ctx.lineTo(pts[i].x,pts[i].y):ctx.moveTo(pts[i].x,pts[i].y));
+  if(p)ctx.lineTo(p.x,p.y);ctx.stroke();
+}
 
-      [-1, 1].forEach(side => {
-        const distFromRoad = roadWidth / 2 + 12 + (i % 3) * 5;
-        const bx = p.x + side * Math.cos(angle) * distFromRoad;
-        const bz = p.z - side * Math.sin(angle) * distFromRoad;
+const pos=e=>{const r=wheel.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};};
+const hit=p=>pts.forEach((o,i)=>{if(Math.hypot(p.x-o.x,p.y-o.y)<25&&!sel.includes(i)){sel.push(i);tone(440+i*35,.04,"triangle",0.035);ui();}});
+const ui=()=>{wheel.querySelectorAll(".node").forEach((n,i)=>n.classList.toggle("sel",sel.includes(i)));const w=sel.map(i=>wl[i]).join("");word.textContent=w;word.classList.toggle("show",!!w);};
 
-        const floors = 3 + ((i + (side > 0 ? 1 : 0)) % 4);
-        const h = floors * 3.4;
-        const w = 11 + (i % 3) * 3;
-        const d = 9;
+wheel.onpointerdown=e=>{drag=true;sel=[];const p=pos(e);hit(p);lines(p);};
+onpointermove=e=>{if(!drag)return;const p=pos(e);hit(p);lines(p);};
+onpointerup=()=>{
+  if(!drag)return;drag=false;
+  const w=sel.map(i=>wl[i]).join("");
+  const m=currentWords.find(o=>o.w===w);
+  if(m&&!found.includes(w)){
+    found.push(w);st.c+=10;coins.textContent=st.c;save();
+    tone(660,.11,"sine",0.07);setTimeout(()=>tone(880,.14,"sine",0.07),90);
+    m.p.forEach(([r,c])=>{const el=document.getElementById(`g_${r}_${c}`);el.classList.remove("hint");el.classList.add("rev");});
+    const qEl=document.getElementById("q_"+encodeURIComponent(w));
+    if(qEl){qEl.className="clue done";qEl.innerHTML=`<span>• ${m.q} (${w.length})</span><span>${w}</span>`;}
+    if(found.length===currentWords.length)setTimeout(winShow,420);
+  }
+  sel=[];ui();lines();
+};
 
-        const bldg = new THREE.Group();
-        const wall = new THREE.Mesh(
-          new THREE.BoxGeometry(w, h, d),
-          new THREE.MeshStandardMaterial({ color: bColors[(i + (side > 0 ? 2 : 0)) % bColors.length], roughness: 0.85 })
-        );
-        wall.position.y = h / 2;
-        wall.castShadow = true;
-        bldg.add(wall);
-
-        // شرفات ونوافذ
-        for (let f = 1; f < floors; f++) {
-          const balcony = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.35, 1.3), winMat);
-          balcony.position.set(0, f * 3.4, -side * (d / 2 + 0.55));
-          bldg.add(balcony);
-        }
-
-        bldg.position.set(bx, 0, bz);
-        bldg.rotation.y = angle;
-        scene.add(bldg);
-
-        // أشجار سرو ونخيل
-        if (i % 4 === 0) {
-          const tree = new THREE.Group();
-          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.45, 3.5), trunkMat);
-          trunk.position.y = 1.75;
-          const crown = new THREE.Mesh(new THREE.ConeGeometry(1.45, 9.5, 7), cypressMat);
-          crown.position.y = 7.2;
-          tree.add(trunk, crown);
-          tree.position.set(p.x + side * Math.cos(angle) * (roadWidth / 2 + 4.2), 0, p.z - side * Math.sin(angle) * (roadWidth / 2 + 4.2));
-          scene.add(tree);
-        }
-      });
-    }
-
-    // ================= سيارة Golf GTD =================
-    const car = new THREE.Group();
-    const paint = new THREE.MeshStandardMaterial({ color: 0x0f1216, metalness: 0.9, roughness: 0.16 });
-    const glass = new THREE.MeshStandardMaterial({ color: 0x0b1320, metalness: 0.95, roughness: 0.06 });
-
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.64, 4.28), paint);
-    body.position.y = 0.58; body.castShadow = true;
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.56, 2.45), glass);
-    cabin.position.set(0, 1.12, 0.18);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 2.48), paint);
-    roof.position.set(0, 1.42, 0.18);
-    const spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.12, 0.45), paint);
-    spoiler.position.set(0, 1.48, 1.85);
-
-    const gtdLine = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.14, 0.08), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-    gtdLine.position.set(0, 0.58, -2.14);
-
-    const tailL = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.16, 0.1), new THREE.MeshBasicMaterial({ color: 0xff1e1e }));
-    tailL.position.set(-0.66, 0.72, 2.13);
-    const tailR = tailL.clone(); tailR.position.x = 0.66;
-
-    const flameL = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.15, 8), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 }));
-    flameL.rotation.x = Math.PI / 2; flameL.position.set(-0.52, 0.34, 2.65);
-    const flameR = flameL.clone(); flameR.position.x = 0.52;
-
-    const wheels = [];
-    const wGeo = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 16);
-    const wMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.7 });
-    [[-0.96, -1.32], [0.96, -1.32], [-0.96, 1.32], [0.96, 1.32]].forEach(([wx, wz]) => {
-      const wg = new THREE.Group();
-      const tire = new THREE.Mesh(wGeo, wMat); tire.rotation.z = Math.PI / 2;
-      wg.add(tire); wg.position.set(wx, 0.38, wz);
-      car.add(wg); wheels.push(wg);
-    });
-
-    car.add(body, cabin, roof, spoiler, gtdLine, tailL, tailR, flameL, flameR);
-    scene.add(car);
-
-    // ================= التحكم والفيزياء والسكور (1000 / 30 دقيقة) =================
-    const input = { left: false, right: false, gas: false, brake: false, nitro: false };
-    let speed = 0, heading = 0, lateralVel = 0, nitro = 100, score = 0, elapsed = 0, gameRunning = false;
-
-    function bindBtn(id, key) {
-      const el = document.getElementById(id);
-      el.addEventListener('touchstart', e => { e.preventDefault(); input[key] = true; el.classList.add('active'); }, { passive: false });
-      el.addEventListener('touchend', e => { e.preventDefault(); input[key] = false; el.classList.remove('active'); }, { passive: false });
-      el.addEventListener('mousedown', () => { input[key] = true; el.classList.add('active'); });
-      el.addEventListener('mouseup', () => { input[key] = false; el.classList.remove('active'); });
-    }
-    ['left','right','gas','brake','nitro'].forEach(k => bindBtn('btn-' + k, k));
-
-    window.addEventListener('keydown', e => {
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
-      if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
-      if (e.code === 'ArrowUp' || e.code === 'KeyW') input.gas = true;
-      if (e.code === 'ArrowDown' || e.code === 'KeyS') input.brake = true;
-      if (e.code === 'ShiftLeft' || e.code === 'Space') input.nitro = true;
-    });
-    window.addEventListener('keyup', e => {
-      if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
-      if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
-      if (e.code === 'ArrowUp' || e.code === 'KeyW') input.gas = false;
-      if (e.code === 'ArrowDown' || e.code === 'KeyS') input.brake = false;
-      if (e.code === 'ShiftLeft' || e.code === 'Space') input.nitro = false;
-    });
-
-    function getRoadCenterX(zPos) {
-      const idx = Math.max(0, Math.min(roadPoints.length - 2, Math.floor(-zPos / stepZ)));
-      const p1 = roadPoints[idx], p2 = roadPoints[idx + 1];
-      const t = Math.max(0, Math.min(1, (-zPos - idx * stepZ) / stepZ));
-      return p1.x + (p2.x - p1.x) * t;
-    }
-
-    const startSong = document.getElementById('start-song');
-    const ingameSong = document.getElementById('ingame-song');
-    startSong.addEventListener('change', () => ingameSong.value = startSong.value);
-    ingameSong.addEventListener('change', () => playTrack(ingameSong.value));
-    document.getElementById('play-btn').addEventListener('click', () => {
-      document.getElementById('start-screen').style.display = 'none';
-      ingameSong.value = startSong.value;
-      gameRunning = true;
-      playTrack(startSong.value);
-    });
-
-    const mapCanvas = document.getElementById('minimap');
-    const mapCtx = mapCanvas.getContext('2d');
-    const warningEl = document.getElementById('warning');
-    const clock = new THREE.Clock();
-
-    function drawMinimap() {
-      mapCtx.clearRect(0, 0, mapCanvas.width, mapCanvas.height);
-      const baseIdx = Math.max(0, Math.floor(-car.position.z / stepZ));
-      mapCtx.strokeStyle = '#94a3b8';
-      mapCtx.lineWidth = 5;
-      mapCtx.beginPath();
-      for (let i = 0; i < 18; i++) {
-        const pt = roadPoints[Math.min(roadPoints.length - 1, baseIdx + i)];
-        const mx = 55 + (pt.x - car.position.x) * 0.7;
-        const my = 66 - i * 3.4;
-        if (i === 0) mapCtx.moveTo(mx, my); else mapCtx.lineTo(mx, my);
-      }
-      mapCtx.stroke();
-      mapCtx.fillStyle = '#38bdf8';
-      mapCtx.beginPath(); mapCtx.arc(55, 66, 4.5, 0, Math.PI * 2); mapCtx.fill();
-    }
-
-    function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
-
-      if (gameRunning) {
-        elapsed += dt;
-        const usingNitro = input.nitro && nitro > 2 && input.gas;
-        const maxSpd = usingNitro ? 74 : 52;
-        if (input.gas) speed += (usingNitro ? 35 : 21) * dt;
-        else if (input.brake) speed -= 36 * dt;
-        else speed -= 10 * dt;
-
-        if (usingNitro) {
-          nitro = Math.max(0, nitro - 26 * dt);
-          flameL.material.opacity = 0.92; flameR.material.opacity = 0.92;
-          camera.fov += (77 - camera.fov) * 8 * dt;
-        } else {
-          nitro = Math.min(100, nitro + 8 * dt);
-          flameL.material.opacity = 0; flameR.material.opacity = 0;
-          camera.fov += (64 - camera.fov) * 8 * dt;
-        }
-        camera.updateProjectionMatrix();
-        speed = Math.max(0, Math.min(maxSpd, speed));
-
-        const steerDir = (input.left ? 1 : 0) - (input.right ? 1 : 0);
-        if (speed > 1) {
-          heading += steerDir * 2.15 * (speed / 52) * dt;
-          lateralVel += -steerDir * (speed * 0.019) * dt;
-        }
-        lateralVel *= 0.92;
-
-        car.position.x += (-Math.sin(heading) * speed + Math.cos(heading) * lateralVel) * dt;
-        car.position.z += (-Math.cos(heading) * speed - Math.sin(heading) * lateralVel) * dt;
-        car.rotation.y = heading;
-
-        wheels.forEach((w, idx) => {
-          w.children[0].rotation.x -= speed * dt * 1.8;
-          if (idx < 2) w.rotation.y = steerDir * 0.35;
-        });
-
-        const offTrack = Math.abs(car.position.x - getRoadCenterX(car.position.z)) > (roadWidth / 2 + 0.4);
-        if (offTrack) {
-          warningEl.style.display = 'block';
-          speed *= 0.96;
-          score = Math.max(0, score - 1.3 * dt);
-        } else {
-          warningEl.style.display = 'none';
-          if (speed > 18 && score < 1000) {
-            score = Math.min(1000, score + (usingNitro ? 0.62 : 0.5556) * dt);
-          }
-        }
-
-        const kmh = Math.round(speed * 3.6);
-        const gear = Math.min(6, Math.max(1, Math.floor(kmh / 45) + 1));
-        const rpm = Math.min(7200, Math.round(1000 + ((kmh % 45) / 45) * 5600));
-
-        document.getElementById('score').textContent = score.toFixed(1);
-        document.getElementById('score-fill').style.width = (score / 10) + '%';
-        document.getElementById('speed').textContent = kmh;
-        document.getElementById('gear').textContent = gear;
-        document.getElementById('rpm').textContent = rpm;
-        document.getElementById('nitro-fill').style.width = nitro + '%';
-        document.getElementById('timer').textContent =
-          `${String(Math.floor(elapsed / 60)).padStart(2,'0')}:${String(Math.floor(elapsed % 60)).padStart(2,'0')}`;
-
-        drawMinimap();
-      }
-
-      const camOff = new THREE.Vector3(Math.sin(heading) * 6.6, 3.0, Math.cos(heading) * 6.6);
-      camera.position.lerp(new THREE.Vector3().addVectors(car.position, camOff), 10 * dt);
-      camera.lookAt(car.position.x - Math.sin(heading) * 6, 1.15, car.position.z - Math.cos(heading) * 6);
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-  </script>
+function shuffle(){tone(390,.06);wl.sort(()=>Math.random()-.5);wheelRender();}
+function hint(){
+  if(st.c<15)return tone(200,.14,"sawtooth",0.05);
+  const u=[...document.querySelectorAll(".act:not(.rev):not(.hint)")];if(!u.length)return;
+  u[Math.random()*u.length|0].classList.add("hint");st.c-=15;coins.textContent=st.c;save();tone(740,.08);
+}
+function winShow(){
+  const x=S[st.cur],last=st.cur===S.length-1;
+  if(!last&&st.ul===st.cur)st.ul++;st.c+=25;save();coins.textContent=st.c;
+  tone(587,.12);setTimeout(()=>tone(784,.12),110);setTimeout(()=>tone(1046,.22),220);
+  wTitle.textContent=`ختّمت ${x.c}! 🏆`;
+  wMsg.textContent=last?"مبروك! ختمت كل 15 بلدية في لعبة من تطوير أسامر عبدالله (+25 عملة).":`انفتح الطريق نحو ${S[st.cur+1].c} (+25 عملة).`;
+  win.style.display="flex";
+}
+function next(){win.style.display="none";st.cur=st.cur<S.length-1?st.cur+1:0;save();load(st.cur);}
+</script>
 </body>
 </html>
