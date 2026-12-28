@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kalimat-dz-v13';
+const CACHE_NAME = 'kalimat-dz-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
