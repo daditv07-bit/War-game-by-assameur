@@ -49,9 +49,10 @@ nav{display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
 .draft-status.err{color:#f87171;font-weight:700}
 
 .keypad{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;background:var(--card);border:1px solid #26263a;border-radius:16px;padding:10px}
-.key{height:46px;border-radius:12px;background:var(--card2);border:1px solid #3e3e5e;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .08s,background .12s}
+.key{position:relative;height:48px;border-radius:12px;background:var(--card2);border:1px solid #3e3e5e;color:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .08s,background .12s}
 .key:active{transform:scale(.95)}
 .key.used{background:rgba(245,185,66,.18);border-color:var(--gold);color:var(--gold)}
+.key-count{position:absolute;top:2px;left:5px;font-size:10px;background:var(--gold);color:#09090f;border-radius:999px;padding:0 5px;font-weight:800;line-height:1.35}
 
 .controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px 12px;flex-wrap:wrap}
 .act-btn{flex:1;min-width:86px;height:42px;border-radius:12px;border:1px solid #383854;background:var(--card2);color:#e5e7eb;font-size:.86rem;font-weight:700;cursor:pointer}
@@ -82,7 +83,7 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
   <div class="tag">الجزائر العاصمة • 15 بلدية • خريطة تفاعلية</div>
   <h1>مرحبا بكم في كلمات متقاطعة في الجزائر للجزائر العاصمة</h1>
   <div class="dev">من تطوير أسامر عبدالله</div>
-  <p>انطلق من <strong>الكاليتوس</strong> نحو <strong>القصبة</strong> مع لوحة حروف باللمس المباشر وأسئلة عن الأندية الجزائرية، الرياضة الوطنية، والدين الإسلامي.</p>
+  <p>انطلق من <strong>الكاليتوس</strong> نحو <strong>القصبة</strong> مع إمكانية تكرار الحروف بحرية في لوحة اللمس وأسئلة عن الأندية الجزائرية، الرياضة الوطنية، والدين الإسلامي.</p>
   <button class="btn" onclick="start()">ابدأ اللعب من الكاليتوس</button>
 </div>
 
@@ -106,7 +107,7 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
 
 <div class="composer">
   <div class="draft-bar">
-    <span class="draft-status" id="status">المس الحروف لتكوين الكلمة</span>
+    <span class="draft-status" id="status">تقدر تلمس نفس الحرف أكثر من مرة</span>
     <div id="word">—</div>
   </div>
   <div class="keypad" id="keypad"></div>
@@ -300,7 +301,7 @@ function buildStageGrid(stage){
   return {map,starters,validWords};
 }
 
-const KEY="alger_cw_assameur_v9";
+const KEY="alger_cw_assameur_v10";
 let st=JSON.parse(localStorage.getItem(KEY))||{cur:0,ul:0,c:80};
 let found=[], wl=[], draft=[], currentWords=[], targetStageFromMap=0;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
@@ -398,29 +399,33 @@ function load(i){
   const requiredLetters=currentWords.flatMap(w=>w.w.split(""));
   wl=[...new Set([...requiredLetters,...(x.extra||[])])].sort(()=>Math.random()-.5);
   renderKeypad();
-  updateDraftUI("المس الحروف لتكوين الكلمة","");
+  updateDraftUI("تقدر تلمس نفس الحرف أكثر من مرة","");
 }
 
 function renderKeypad(){
+  const counts={};
+  draft.forEach(idx=>{counts[idx]=(counts[idx]||0)+1;});
   keypad.innerHTML="";
   wl.forEach((ch,idx)=>{
+    const cnt=counts[idx]||0;
     const b=document.createElement("button");
     b.type="button";
-    b.className="key"+(draft.includes(idx)?" used":"");
+    b.className="key"+(cnt>0?" used":"");
     b.textContent=ch;
+    if(cnt>1){
+      const badge=document.createElement("span");
+      badge.className="key-count";
+      badge.textContent="×"+cnt;
+      b.appendChild(badge);
+    }
     b.onclick=()=>tapLetter(idx);
     keypad.appendChild(b);
   });
 }
 
 function tapLetter(idx){
-  if(draft.includes(idx)){
-    draft=draft.filter(i=>i!==idx);
-    tone(360,.04,"triangle",0.03);
-  }else{
-    draft.push(idx);
-    tone(480+draft.length*30,.04,"triangle",0.035);
-  }
+  draft.push(idx);
+  tone(480+draft.length*28,.04,"triangle",0.035);
   renderKeypad();
   updateDraftUI("المس الحروف أو اضغط تأكيد","");
 }
@@ -437,7 +442,7 @@ function clearDraft(){
   draft=[];
   tone(280,.05,"triangle",0.03);
   renderKeypad();
-  updateDraftUI("المس الحروف لتكوين الكلمة","");
+  updateDraftUI("تقدر تلمس نفس الحرف أكثر من مرة","");
 }
 
 function updateDraftUI(msg, cls){
