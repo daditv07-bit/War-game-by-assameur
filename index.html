@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+      <!-- إعدادات تطبيق الـ PWA -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4a148c"> <!-- اللون الأساسي لشريط العنوان في أندرويد -->
+    <meta name="apple-mobile-web-app-capable" content="yes"> <!-- تفعيل وضع التطبيق في iOS -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- شكل شريط الحالة في iOS -->
+    <meta name="apple-mobile-web-app-title" content="كلمات الجزائر"> <!-- اسم التطبيق تحت الأيقونة في الآيفون -->
+    <link rel="apple-touch-icon" href="./icon-192.png"> <!-- أيقونة الآيفون -->
+    
+    <!-- صورة شاشة البداية للآيفون (اختياري) -->
+    <link rel="apple-touch-startup-image" href="./icon-512.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>كلمات متقاطعة في الجزائر - الجزائر العاصمة</title>
@@ -489,5 +499,19 @@ function onStageWin(){
   openMap(true);
 }
 </script>
+      <!-- تفعيل الـ Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registered with scope:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
 </body>
 </html>
