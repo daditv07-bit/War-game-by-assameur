@@ -13,12 +13,12 @@ body{margin:0;background:radial-gradient(circle at top,#1c1336,var(--bg) 55%);co
 #splash h1{margin:0 0 10px;color:var(--gold);font-size:1.6rem;line-height:1.45;max-width:430px}
 .dev{color:#ddd6fe;font-weight:700;margin-bottom:14px;font-size:1rem}
 #splash p{color:var(--muted);max-width:390px;line-height:1.65;margin:0 0 24px;font-size:.95rem}
-.btn{background:linear-gradient(135deg,var(--gold),#d97706);color:#09090f;border:0;padding:13px 30px;border-radius:14px;font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 10px 26px rgba(245,185,66,.25)}
-.btn-ghost{background:var(--card2);color:#e5e7eb;border:1px solid #353552;padding:8px 13px;border-radius:10px;font-size:.8rem;cursor:pointer}
-header,nav,.info,.clues,.controls,footer{width:100%;max-width:500px}
+.btn{background:linear-gradient(135deg,var(--gold),#d97706);color:#09090f;border:0;padding:12px 26px;border-radius:14px;font-weight:700;font-size:.98rem;cursor:pointer;box-shadow:0 10px 26px rgba(245,185,66,.25)}
+.btn-ghost{background:var(--card2);color:#e5e7eb;border:1px solid #353552;padding:7px 11px;border-radius:10px;font-size:.78rem;cursor:pointer}
+header,nav,.info,.clues,.controls,footer{width:100%;max-width:520px}
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(19,19,31,.94);border-bottom:1px solid #26263a}
-.h-actions{display:flex;gap:7px;align-items:center}
-.coins{background:#241e12;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:999px;font-weight:700;font-size:.88rem}
+.h-actions{display:flex;gap:6px;align-items:center}
+.coins{background:#241e12;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:999px;font-weight:700;font-size:.86rem}
 nav{display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
 .pill{padding:6px 11px;border-radius:11px;background:var(--card);border:1px solid #28283d;color:var(--muted);font-size:.8rem;white-space:nowrap;cursor:pointer}
 .pill.active{border-color:var(--gold);color:var(--gold);background:rgba(245,185,66,.1);font-weight:700}
@@ -26,39 +26,47 @@ nav{display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
 .pill.lock{opacity:.42;cursor:not-allowed}
 .info{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;font-size:.84rem}
 .dom{background:rgba(139,92,246,.2);color:#ede9fe;padding:3px 10px;border-radius:8px;font-weight:700}
-.grid-wrap{width:100%;max-width:500px;padding:4px 14px;overflow-x:auto;display:flex;justify-content:center}
-#grid{display:grid;gap:3px;background:var(--card);padding:8px;border-radius:15px;border:1px solid #26263a}
-.cell{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.grid-wrap{width:100%;max-width:520px;padding:4px 14px;overflow-x:auto;display:flex;justify-content:center}
+#grid{display:grid;gap:4px;background:var(--card);padding:9px;border-radius:15px;border:1px solid #26263a}
+.cell{width:31px;height:31px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
 .empty{background:transparent}
 .act{background:var(--card2);border:1px solid #3c3c58;color:transparent}
+.starter{background:#2a2213;border:1.5px solid var(--gold);color:var(--gold)}
+.hint{background:#332810;border:1.5px solid #fde047;color:#fde047}
 .rev{background:linear-gradient(135deg,var(--purple),#5b21b6);border-color:#c4b5fd;color:#fff}
-.hint{background:#2a2213;border-color:var(--gold);color:var(--gold)}
 .clues{padding:4px 14px}
 .cluesBox{background:var(--card);border:1px solid #26263a;border-radius:14px;padding:8px 12px;font-size:.82rem;max-height:175px;overflow-y:auto}
 .clue{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #252538}
 .clue:last-child{border:0}
 .clue.done{color:var(--ok);text-decoration:line-through}
+.first-badge{background:rgba(245,185,66,.16);border:1px solid var(--gold);color:var(--gold);padding:1px 7px;border-radius:6px;font-weight:700;white-space:nowrap}
 #word{min-height:30px;margin:6px 0;padding:2px 16px;border-radius:999px;background:rgba(139,92,246,.22);border:1px solid var(--purple);font-weight:700;font-size:17px;opacity:0;transition:opacity .15s}
 #word.show{opacity:1}
-.controls{display:flex;justify-content:space-around;align-items:center;padding:4px 14px 12px}
-.tool{width:50px;height:50px;border-radius:50%;background:var(--card2);border:1px solid #383854;color:var(--gold);font-size:18px;cursor:pointer}
-#wheel{position:relative;width:206px;height:206px;border-radius:50%;background:radial-gradient(circle,#1b1b2c,#11111b);border:2px solid #2f2f49;touch-action:none}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px 12px}
+.tool{width:50px;height:50px;border-radius:50%;background:var(--card2);border:1px solid #383854;color:var(--gold);font-size:18px;cursor:pointer;flex-shrink:0}
+#wheel{position:relative;width:244px;height:244px;border-radius:50%;background:radial-gradient(circle,#1b1b2c,#11111b);border:2px solid #2f2f49;touch-action:none;flex-shrink:0}
 canvas{position:absolute;inset:0;pointer-events:none}
 .node{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#25253a;border:2px solid #444468;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2}
 .node.sel{background:var(--gold);color:#09090f;border-color:#fff}
 footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:120}
-.modal{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:22px;text-align:center;max-width:340px;width:100%}
-.modal p{color:#d1d5db;line-height:1.65;font-size:.92rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}
+.modal{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:20px;text-align:center;max-width:460px;width:100%}
+.modal p{color:#d1d5db;line-height:1.6;font-size:.9rem}
+.map-box{background:#0e0e18;border:1px solid #2a2a42;border-radius:16px;padding:10px;margin:10px 0 14px}
+.landmark-chip{background:#181829;border:1px solid #333352;border-radius:10px;padding:7px 10px;font-size:.82rem;color:#fde68a;margin-bottom:10px}
+.map-legend{display:flex;justify-content:center;gap:14px;font-size:.78rem;color:#cbd5e1;margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
+@keyframes pulseNode{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.pulse{animation:pulseNode 1.1s infinite;transform-box:fill-box;transform-origin:center}
 </style>
 </head>
 <body>
 
 <div id="splash">
-  <div class="tag">الجزائر العاصمة • 15 بلدية • 75 سؤالاً</div>
+  <div class="tag">الجزائر العاصمة • 15 بلدية • خريطة تفاعلية</div>
   <h1>مرحبا بكم في كلمات متقاطعة في الجزائر للجزائر العاصمة</h1>
   <div class="dev">من تطوير أسامر عبدالله</div>
-  <p>انطلق من بلدية <strong>الكاليتوس</strong> وتدرج في الصعوبة نحو <strong>القصبة</strong> (5 أسئلة في كل بلدية: الرياضة، الدين، البيئة).</p>
+  <p>انطلق من بلدية <strong>الكاليتوس</strong> وتنقل عبر الخريطة نحو <strong>القصبة</strong> مع حرف أول كتلميح في كل سؤال (الرياضة، الدين، البيئة).</p>
   <button class="btn" onclick="start()">ابدأ اللعب من الكاليتوس</button>
 </div>
 
@@ -69,6 +77,7 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
   </div>
   <div class="h-actions">
     <div class="coins">🪙 <span id="coins">80</span></div>
+    <button class="btn-ghost" onclick="openMap(false)">🗺️ الخريطة</button>
     <button class="btn-ghost" id="sndBtn" onclick="toggleSound()">🔊</button>
     <button class="btn-ghost" onclick="openInfo()">عن المطور</button>
   </div>
@@ -82,17 +91,26 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
 
 <div class="controls">
   <button class="tool" title="خلط الحروف" onclick="shuffle()">🔀</button>
-  <div id="wheel"><canvas id="cv" width="206" height="206"></canvas></div>
+  <div id="wheel"><canvas id="cv" width="244" height="244"></canvas></div>
   <button class="tool" title="كشف حرف (15 عملة)" onclick="hint()">💡</button>
 </div>
 
 <footer>من تطوير أسامر عبدالله • الرياضة • الدين • البيئة</footer>
 
-<div class="overlay" id="win">
+<div class="overlay" id="mapModal">
   <div class="modal">
-    <h3 id="wTitle" style="color:var(--gold);margin-top:0"></h3>
-    <p id="wMsg"></p>
-    <button class="btn" onclick="next()">البلدية التالية</button>
+    <h3 id="mapTitle" style="color:var(--gold);margin:0 0 4px">خريطة بلديات الجزائر العاصمة</h3>
+    <p id="mapSub" style="margin:0 0 6px"></p>
+    <div class="landmark-chip" id="landmarkChip">🏛️ المعلم: —</div>
+    <div class="map-box">
+      <svg id="algerMap" viewBox="0 0 440 245" width="100%" height="225"></svg>
+      <div class="map-legend">
+        <span><i class="dot" style="background:#10b981"></i>مختومة</span>
+        <span><i class="dot" style="background:#f5b942"></i>البلدية الموافقة</span>
+        <span><i class="dot" style="background:#4b5563"></i>مغلقة</span>
+      </div>
+    </div>
+    <button class="btn" id="mapActionBtn" onclick="enterTargetFromMap()">الانتقال إلى البلدية الموافقة</button>
   </div>
 </div>
 
@@ -108,7 +126,6 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
 </div>
 
 <script>
-// صوت خفيف عبر Web Audio API بدون أي ملفات خارجية
 let audioCtx=null, soundOn=true;
 function tone(freq,dur,type="sine",gainVal=0.06){
   if(!soundOn)return;
@@ -125,149 +142,92 @@ function tone(freq,dur,type="sine",gainVal=0.06){
 }
 function toggleSound(){soundOn=!soundOn;sndBtn.textContent=soundOn?"🔊":"🔇";if(soundOn)tone(660,.08);}
 
-// 15 بلدية، كل بلدية فيها 5 كلمات متقاطعة (أفقية/عمودية) مضبوطة التقاطع
 const S=[
-  {c:"الكاليتوس",d:"1/15 سهل جداً",m:"⚽ الرياضة",r:7,k:7,l:["هـ","د","ف","و","ز","ك","أ","س","م","ر","ى","ل","ع","ب"],w:[
-    {w:"هدف",q:"تسجيل الكرة داخل المرمى",r:1,c:1,dir:"h"},
-    {w:"فوز",q:"الانتصار في المباراة",r:1,c:3,dir:"v"},
-    {w:"كأس",q:"جائزة بطل الدورة",r:3,c:1,dir:"h"},
-    {w:"مرمى",q:"إطار تسجيل الأهداف",r:1,c:1,dir:"v"},
-    {w:"ملعب",q:"ميدان إجراء اللقاءات",r:5,c:1,dir:"h"}
-  ]},
-  {c:"الحراش",d:"2/15 سهل",m:"🕌 الدين",r:7,k:7,l:["ص","و","م","س","ج","د","ز","ك","ا","ة","ق","ر","ن"],w:[
-    {w:"صوم",q:"الركن الرابع في رمضان",r:1,c:2,dir:"h"},
-    {w:"مسجد",q:"بيت الصلاة الجماعية",r:1,c:4,dir:"v"},
-    {w:"سجود",q:"أقرب حال العبد لربه",r:3,c:2,dir:"h"},
-    {w:"قرآن",q:"كتاب الله المنزل",r:1,c:2,dir:"v"},
-    {w:"زكاة",q:"حق الفقراء الواجب",r:5,c:2,dir:"h"}
-  ]},
-  {c:"براقي",d:"3/15 سهل/متوسط",m:"🌿 البيئة",r:7,k:7,l:["ش","م","س","ا","ء","هـ","و","غ","ب","ة","ت","ر"],w:[
-    {w:"شمس",q:"مصدر الضوء الطبيعي",r:1,c:1,dir:"h"},
-    {w:"ماء",q:"أساس الحياة على الأرض",r:1,c:2,dir:"v"},
-    {w:"هواء",q:"الغلاف الغازي للتنفس",r:3,c:1,dir:"h"},
-    {w:"غابة",q:"تجمع كثيف للأشجار",r:1,c:1,dir:"v"},
-    {w:"تربة",q:"طبقة نمو الجذور",r:5,c:1,dir:"h"}
-  ]},
-  {c:"بئر توتة",d:"4/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ح","ك","م","ر","ض","ل","ق","ب","ت","د","ي"],w:[
-    {w:"حكم",q:"يدير المباراة بالقانون",r:1,c:2,dir:"h"},
-    {w:"مرض",q:"سبب غياب اللاعب",r:1,c:4,dir:"v"},
-    {w:"تدريب",q:"تحضير بدني وفني",r:3,c:1,dir:"h"},
-    {w:"لقب",q:"تتويج نهاية الموسم",r:1,c:2,dir:"v"},
-    {w:"بدني",q:"جانب اللياقة والقوة",r:5,c:1,dir:"h"}
-  ]},
-  {c:"باب علي",d:"5/15 متوسط",m:"🕌 الدين",r:7,k:7,l:["ق","ل","ب","ر","ح","م","ة","ن","و","إ","س","ا"],w:[
-    {w:"قلب",q:"محل الإيمان والتقوى",r:1,c:1,dir:"h"},
-    {w:"بر",q:"إحسان وطاعة شاملة",r:1,c:3,dir:"v"},
-    {w:"رحمة",q:"صفة من صفات الله",r:3,c:1,dir:"h"},
-    {w:"إحسان",q:"إتقان العبادة والعمل",r:1,c:1,dir:"v"},
-    {w:"سنة",q:"هدي النبي ﷺ",r:5,c:1,dir:"h"}
-  ]},
-  {c:"القبة",d:"6/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ل","ق","ب","ط","هـ","ج","و","م","ن","ا","ف","س"],w:[
-    {w:"لقب",q:"تتويج البطولة",r:1,c:2,dir:"h"},
-    {w:"بطل",q:"متصدر النهائي",r:1,c:4,dir:"v"},
-    {w:"هجوم",q:"خط الضغط وتسجيل الأهداف",r:3,c:1,dir:"h"},
-    {w:"منافس",q:"خصم في البطولة",r:1,c:2,dir:"v"},
-    {w:"دفاع",q:"حماية المرمى",r:5,c:1,dir:"h"}
-  ]},
-  {c:"حسين داي",d:"7/15 متوسط/صعب",m:"🌿 البيئة",r:7,k:7,l:["ب","ح","ر","م","د","س","ا","ح","ل","ت","ن","ظ","ي","ف"],w:[
-    {w:"بحر",q:"يحد الساحل شمالاً",r:1,c:1,dir:"h"},
-    {w:"ردم",q:"طمر يضر الساحل",r:1,c:3,dir:"v"},
-    {w:"ساحل",q:"شريط التماس مع البحر",r:3,c:1,dir:"h"},
-    {w:"نظيف",q:"خالٍ من النفايات",r:1,c:1,dir:"v"},
-    {w:"موج",q:"حركة مياه البحر",r:5,c:1,dir:"h"}
-  ]},
-  {c:"باب الواد",d:"8/15 صعب",m:"🕌 الدين",r:7,k:7,l:["ت","و","ب","ة","ر","ذ","ك","ر","ص","ب","ي","ق","ن"],w:[
-    {w:"توبة",q:"رجوع صادق إلى الله",r:1,c:1,dir:"h"},
-    {w:"بر",q:"إحسان شامل",r:1,c:3,dir:"v"},
-    {w:"ذكر",q:"تسبيح واستحضار القلب",r:3,c:1,dir:"h"},
-    {w:"صبر",q:"ثبات عند الابتلاء",r:1,c:1,dir:"v"},
-    {w:"يقين",q:"طمأنينة الإيمان",r:5,c:1,dir:"h"}
-  ]},
-  {c:"المحمدية",d:"9/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["ت","و","ا","ز","ن","ب","ط","ع","م","ل","ي","ء"],w:[
-    {w:"توازن",q:"اتزان النظام البيئي",r:1,c:1,dir:"h"},
-    {w:"نبات",q:"منتج للأكسجين",r:1,c:5,dir:"v"},
-    {w:"طاقة",q:"قدرة تشغيل مستدامة",r:3,c:1,dir:"h"},
-    {w:"بيئي",q:"مرتبط بالوسط الطبيعي",r:1,c:1,dir:"v"},
-    {w:"عالم",q:"محيط الكائنات الحية",r:5,c:1,dir:"h"}
-  ]},
-  {c:"سحاولة",d:"10/15 صعب",m:"⚽ الرياضة",r:7,k:7,l:["ر","ي","ا","ض","ة","أ","ء","ت","ح","د","ع","ز","م"],w:[
-    {w:"رياضة",q:"نشاط بدني وعقلي",r:1,c:1,dir:"h"},
-    {w:"أداء",q:"مستوى اللاعب",r:1,c:3,dir:"v"},
-    {w:"تحدي",q:"مواجهة صعبة في الميدان",r:3,c:1,dir:"h"},
-    {w:"عزم",q:"إصرار على الفوز",r:1,c:1,dir:"v"},
-    {w:"روح",q:"حماس جماعي",r:5,c:1,dir:"h"}
-  ]},
-  {c:"بوزريعة",d:"11/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["غ","ا","ب","ة","ت","ر","ح","م","ي","ة","ظ","ل"],w:[
-    {w:"غابة",q:"درع ضد التصحر",r:1,c:1,dir:"h"},
-    {w:"تراب",q:"مكون للغطاء النباتي",r:1,c:3,dir:"v"},
-    {w:"حماية",q:"صون الموارد الطبيعية",r:3,c:1,dir:"h"},
-    {w:"ظل",q:"تلطيف حرارة الجو",r:1,c:1,dir:"v"},
-    {w:"أرض",q:"موطن الحياة",r:5,c:1,dir:"h"}
-  ]},
-  {c:"المدنية",d:"12/15 صعب جداً",m:"🕌 الدين",r:7,k:7,l:["أ","م","ا","ن","ة","و","ر","ع","د","ل","ح","ق"],w:[
-    {w:"أمانة",q:"مسؤولية أخلاقية عظيمة",r:1,c:1,dir:"h"},
-    {w:"نور",q:"هداية وبصيرة",r:1,c:4,dir:"v"},
-    {w:"عدل",q:"إنصاف بين الناس",r:3,c:1,dir:"h"},
-    {w:"حق",q:"ثابت لا يتغير",r:1,c:1,dir:"v"},
-    {w:"صدق",q:"مطابقة القول للواقع",r:5,c:1,dir:"h"}
-  ]},
-  {c:"الأبيار",d:"13/15 صعب جداً",m:"⚽ الرياضة",r:7,k:7,l:["ت","ك","ي","أ","س","ن","ض","ب","ا","ط","ل","ع"],w:[
-    {w:"تكتيك",q:"خطة المدرب الذكية",r:1,c:1,dir:"h"},
-    {w:"كأس",q:"لقب إقصائي",r:1,c:5,dir:"v"},
-    {w:"ضغط",q:"افتكاك مبكر للكرة",r:3,c:1,dir:"h"},
-    {w:"بطل",q:"متوج باللقب",r:1,c:1,dir:"v"},
-    {w:"لعب",q:"ممارسة رياضية",r:5,c:1,dir:"h"}
-  ]},
-  {c:"بولوغين",d:"14/15 صعب جداً",m:"🌿 البيئة",r:7,k:7,l:["ت","ن","و","ع","ي","م","ا","خ","ب","ح","ر"],w:[
-    {w:"تنوع",q:"غنى الكائنات الحية",r:1,c:1,dir:"h"},
-    {w:"عين",q:"منبع مائي طبيعي",r:1,c:4,dir:"v"},
-    {w:"مناخ",q:"نمط الطقس طويل الأمد",r:3,c:1,dir:"h"},
-    {w:"بحر",q:"مسطح مائي مالح",r:1,c:1,dir:"v"},
-    {w:"هواء",q:"عنصر التنفس",r:5,c:1,dir:"h"}
-  ]},
-  {c:"القصبة",d:"15/15 الختام",m:"🕌 الدين",r:7,k:8,l:["ا","س","ت","ق","ا","م","ة","ج","د","إ","خ","ل","ص"],w:[
-    {w:"استقامة",q:"الثبات على الحق",r:1,c:1,dir:"h"},
-    {w:"مجد",q:"رفعة خالدة",r:1,c:6,dir:"v"},
-    {w:"إخلاص",q:"تجريد العمل لله",r:3,c:1,dir:"h"},
-    {w:"أمل",q:"حسن ظن بالله",r:1,c:1,dir:"v"},
-    {w:"تقوى",q:"خشية الله ومراقبته",r:5,c:1,dir:"h"}
-  ]}
+  {c:"الكاليتوس",lm:"حي الكاليتوس ومحيطه",x:370,y:186,d:"1/15 سهل جداً",m:"⚽ الرياضة",r:7,k:7,l:["هـ","د","ف","و","ز","ك","أ","س","م","ر","ى","ل","ع","ب"],w:[{w:"هدف",q:"تسجيل الكرة داخل المرمى",r:1,c:1,dir:"h"},{w:"فوز",q:"الانتصار في المباراة",r:1,c:3,dir:"v"},{w:"كأس",q:"جائزة بطل الدورة",r:3,c:1,dir:"h"},{w:"مرمى",q:"إطار تسجيل الأهداف",r:1,c:1,dir:"v"},{w:"ملعب",q:"ميدان إجراء اللقاءات",r:5,c:1,dir:"h"}]},
+  {c:"الحراش",lm:"وادي الحراش والجسر القديم",x:348,y:154,d:"2/15 سهل",m:"🕌 الدين",r:7,k:7,l:["ص","و","م","س","ج","د","ز","ك","ا","ة","ق","ر","ن"],w:[{w:"صوم",q:"الركن الرابع في رمضان",r:1,c:2,dir:"h"},{w:"مسجد",q:"بيت الصلاة الجماعية",r:1,c:4,dir:"v"},{w:"سجود",q:"أقرب حال العبد لربه",r:3,c:2,dir:"h"},{w:"قرآن",q:"كتاب الله المنزل",r:1,c:2,dir:"v"},{w:"زكاة",q:"حق الفقراء الواجب",r:5,c:2,dir:"h"}]},
+  {c:"براقي",lm:"المساحات الخضراء ببراقي",x:396,y:210,d:"3/15 سهل/متوسط",m:"🌿 البيئة",r:7,k:7,l:["ش","م","س","ا","ء","هـ","و","غ","ب","ة","ت","ر"],w:[{w:"شمس",q:"مصدر الضوء الطبيعي",r:1,c:1,dir:"h"},{w:"ماء",q:"أساس الحياة على الأرض",r:1,c:2,dir:"v"},{w:"هواء",q:"الغلاف الغازي للتنفس",r:3,c:1,dir:"h"},{w:"غابة",q:"تجمع كثيف للأشجار",r:1,c:1,dir:"v"},{w:"تربة",q:"طبقة نمو الجذور",r:5,c:1,dir:"h"}]},
+  {c:"بئر توتة",lm:"ساحة بئر توتة",x:320,y:214,d:"4/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ح","ك","م","ر","ض","ل","ق","ب","ت","د","ي"],w:[{w:"حكم",q:"يدير المباراة بالقانون",r:1,c:2,dir:"h"},{w:"مرض",q:"سبب غياب اللاعب",r:1,c:4,dir:"v"},{w:"تدريب",q:"تحضير بدني وفني",r:3,c:1,dir:"h"},{w:"لقب",q:"تتويج نهاية الموسم",r:1,c:2,dir:"v"},{w:"بدني",q:"جانب اللياقة والقوة",r:5,c:1,dir:"h"}]},
+  {c:"باب علي",lm:"وسط باب علي التاريخي",x:298,y:178,d:"5/15 متوسط",m:"🕌 الدين",r:7,k:7,l:["ق","ل","ب","ر","ح","م","ة","ن","و","إ","س","ا"],w:[{w:"قلب",q:"محل الإيمان والتقوى",r:1,c:1,dir:"h"},{w:"بر",q:"إحسان وطاعة شاملة",r:1,c:3,dir:"v"},{w:"رحمة",q:"صفة من صفات الله",r:3,c:1,dir:"h"},{w:"إحسان",q:"إتقان العبادة والعمل",r:1,c:1,dir:"v"},{w:"سنة",q:"هدي النبي ﷺ",r:5,c:1,dir:"h"}]},
+  {c:"القبة",lm:"مرتفعات القبة والملعب",x:312,y:132,d:"6/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ل","ق","ب","ط","هـ","ج","و","م","ن","ا","ف","س"],w:[{w:"لقب",q:"تتويج البطولة",r:1,c:2,dir:"h"},{w:"بطل",q:"متصدر النهائي",r:1,c:4,dir:"v"},{w:"هجوم",q:"خط الضغط وتسجيل الأهداف",r:3,c:1,dir:"h"},{w:"منافس",q:"خصم في البطولة",r:1,c:2,dir:"v"},{w:"دفاع",q:"حماية المرمى",r:5,c:1,dir:"h"}]},
+  {c:"حسين داي",lm:"كورنيش وميناء حسين داي",x:282,y:116,d:"7/15 متوسط/صعب",m:"🌿 البيئة",r:7,k:7,l:["ب","ح","ر","م","د","س","ا","ح","ل","ت","ن","ظ","ي","ف"],w:[{w:"بحر",q:"يحد الساحل شمالاً",r:1,c:1,dir:"h"},{w:"ردم",q:"طمر يضر الساحل",r:1,c:3,dir:"v"},{w:"ساحل",q:"شريط التماس مع البحر",r:3,c:1,dir:"h"},{w:"نظيف",q:"خالٍ من النفايات",r:1,c:1,dir:"v"},{w:"موج",q:"حركة مياه البحر",r:5,c:1,dir:"h"}]},
+  {c:"باب الواد",lm:"ساحة الشهداء وباب الواد",x:218,y:78,d:"8/15 صعب",m:"🕌 الدين",r:7,k:7,l:["ت","و","ب","ة","ر","ذ","ك","ر","ص","ب","ي","ق","ن"],w:[{w:"توبة",q:"رجوع صادق إلى الله",r:1,c:1,dir:"h"},{w:"بر",q:"إحسان شامل",r:1,c:3,dir:"v"},{w:"ذكر",q:"تسبيح واستحضار القلب",r:3,c:1,dir:"h"},{w:"صبر",q:"ثبات عند الابتلاء",r:1,c:1,dir:"v"},{w:"يقين",q:"طمأنينة الإيمان",r:5,c:1,dir:"h"}]},
+  {c:"المحمدية",lm:"خليج وواجهة المحمدية",x:412,y:132,d:"9/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["ت","و","ا","ز","ن","ب","ط","ع","م","ل","ي","ء"],w:[{w:"توازن",q:"اتزان النظام البيئي",r:1,c:1,dir:"h"},{w:"نبات",q:"منتج للأكسجين",r:1,c:5,dir:"v"},{w:"طاقة",q:"قدرة تشغيل مستدامة",r:3,c:1,dir:"h"},{w:"بيئي",q:"مرتبط بالوسط الطبيعي",r:1,c:1,dir:"v"},{w:"عالم",q:"محيط الكائنات الحية",r:5,c:1,dir:"h"}]},
+  {c:"سحاولة",lm:"الحديقة الكبرى بسحاولة",x:252,y:210,d:"10/15 صعب",m:"⚽ الرياضة",r:7,k:7,l:["ر","ي","ا","ض","ة","أ","ء","ت","ح","د","ع","ز","م"],w:[{w:"رياضة",q:"نشاط بدني وعقلي",r:1,c:1,dir:"h"},{w:"أداء",q:"مستوى اللاعب",r:1,c:3,dir:"v"},{w:"تحدي",q:"مواجهة صعبة في الميدان",r:3,c:1,dir:"h"},{w:"عزم",q:"إصرار على الفوز",r:1,c:1,dir:"v"},{w:"روح",q:"حماس جماعي",r:5,c:1,dir:"h"}]},
+  {c:"بوزريعة",lm:"غابة ومنتزه بوزريعة",x:164,y:122,d:"11/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["غ","ا","ب","ة","ت","ر","ح","م","ي","ة","ظ","ل"],w:[{w:"غابة",q:"درع ضد التصحر",r:1,c:1,dir:"h"},{w:"تراب",q:"مكون للغطاء النباتي",r:1,c:3,dir:"v"},{w:"حماية",q:"صون الموارد الطبيعية",r:3,c:1,dir:"h"},{w:"ظل",q:"تلطيف حرارة الجو",r:1,c:1,dir:"v"},{w:"أرض",q:"موطن الحياة",r:5,c:1,dir:"h"}]},
+  {c:"المدنية",lm:"مقام الشهيد والمدنية",x:252,y:140,d:"12/15 صعب جداً",m:"🕌 الدين",r:7,k:7,l:["أ","م","ا","ن","ة","و","ر","ع","د","ل","ح","ق"],w:[{w:"أمانة",q:"مسؤولية أخلاقية عظيمة",r:1,c:1,dir:"h"},{w:"نور",q:"هداية وبصيرة",r:1,c:4,dir:"v"},{w:"عدل",q:"إنصاف بين الناس",r:3,c:1,dir:"h"},{w:"حق",q:"ثابت لا يتغير",r:1,c:1,dir:"v"},{w:"صدق",q:"مطابقة القول للواقع",r:5,c:1,dir:"h"}]},
+  {c:"الأبيار",lm:"مرتفعات الأبيار",x:208,y:140,d:"13/15 صعب جداً",m:"⚽ الرياضة",r:7,k:7,l:["ت","ك","ي","أ","س","ن","ض","ب","ا","ط","ل","ع"],w:[{w:"تكتيك",q:"خطة المدرب الذكية",r:1,c:1,dir:"h"},{w:"كأس",q:"لقب إقصائي",r:1,c:5,dir:"v"},{w:"ضغط",q:"افتكاك مبكر للكرة",r:3,c:1,dir:"h"},{w:"بطل",q:"متوج باللقب",r:1,c:1,dir:"v"},{w:"لعب",q:"ممارسة رياضية",r:5,c:1,dir:"h"}]},
+  {c:"بولوغين",lm:"نوتردام دافريك وبولوغين",x:176,y:78,d:"14/15 صعب جداً",m:"🌿 البيئة",r:7,k:7,l:["ت","ن","و","ع","ي","م","ا","خ","ب","ح","ر"],w:[{w:"تنوع",q:"غنى الكائنات الحية",r:1,c:1,dir:"h"},{w:"عين",q:"منبع مائي طبيعي",r:1,c:4,dir:"v"},{w:"مناخ",q:"نمط الطقس طويل الأمد",r:3,c:1,dir:"h"},{w:"بحر",q:"مسطح مائي مالح",r:1,c:1,dir:"v"},{w:"هواء",q:"عنصر التنفس",r:5,c:1,dir:"h"}]},
+  {c:"القصبة",lm:"جامع كتشاوة والقصبة العتيقة",x:244,y:94,d:"15/15 الختام",m:"🕌 الدين",r:7,k:8,l:["ا","س","ت","ق","ا","م","ة","ج","د","إ","خ","ل","ص"],w:[{w:"استقامة",q:"الثبات على الحق",r:1,c:1,dir:"h"},{w:"مجد",q:"رفعة خالدة",r:1,c:6,dir:"v"},{w:"إخلاص",q:"تجريد العمل لله",r:3,c:1,dir:"h"},{w:"أمل",q:"حسن ظن بالله",r:1,c:1,dir:"v"},{w:"تقوى",q:"خشية الله ومراقبته",r:5,c:1,dir:"h"}]}
 ];
 
-// بناء الشبكة مع فحص تلقائي لمنع أي تعارض بين الحروف
 function buildStageGrid(stage){
-  const map={};
-  const validWords=[];
+  const map={}, starters=new Set(), validWords=[];
   for(const item of stage.w){
-    const coords=[];
-    let conflict=false;
+    const coords=[]; let conflict=false;
     for(let j=0;j<item.w.length;j++){
-      const r=item.dir==="v"?item.r+j:item.r;
-      const c=item.dir==="h"?item.c+j:item.c;
-      const ch=item.w[j];
-      const key=r+","+c;
+      const r=item.dir==="v"?item.r+j:item.r, c=item.dir==="h"?item.c+j:item.c, ch=item.w[j], key=r+","+c;
       if(map[key] && map[key]!==ch){ conflict=true; break; }
       coords.push([r,c,ch]);
     }
     if(!conflict){
-      coords.forEach(([r,c,ch])=>map[r+","+c]=ch);
+      coords.forEach(([r,c,ch],j)=>{ map[r+","+c]=ch; if(j===0)starters.add(r+","+c); });
       validWords.push({...item,p:coords.map(([r,c])=>[r,c])});
     }
   }
-  return {map,validWords};
+  return {map,starters,validWords};
 }
 
-const KEY="alger_cw_assameur_v2";
+const KEY="alger_cw_assameur_v5";
 let st=JSON.parse(localStorage.getItem(KEY))||{cur:0,ul:0,c:80};
-let found=[],wl=[],sel=[],drag=false,pts=[],currentWords=[];
+let found=[],wl=[],sel=[],drag=false,pts=[],currentWords=[],targetStageFromMap=0;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
 const start=()=>{tone(523,.1);splash.style.display="none";load(st.cur);};
 const openInfo=()=>infoModal.style.display="flex";
 const closeInfo=()=>infoModal.style.display="none";
+function resetGame(){st={cur:0,ul:0,c:80};save();closeInfo();load(0);}
 
-function resetGame(){
-  st={cur:0,ul:0,c:80};
-  save();closeInfo();load(0);
+function renderMap(targetIdx, isWinFlow){
+  const svg=document.getElementById("algerMap");
+  let html=`<rect x="0" y="0" width="440" height="245" rx="14" fill="#10182b"/><path d="M0,45 Q130,25 260,42 T440,38 L440,0 L0,0 Z" fill="#173256" opacity=".65"/><text x="220" y="24" text-anchor="middle" fill="#93c5fd" font-size="11">البحر الأبيض المتوسط • خريطة الجزائر العاصمة</text>`;
+  for(let i=0;i<S.length-1;i++){
+    const a=S[i],b=S[i+1];
+    const doneEdge=i<st.ul;
+    html+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${doneEdge?"#10b981":"#334155"}" stroke-width="2.2" stroke-dasharray="${doneEdge?"":"4,4"}"/>`;
+  }
+  S.forEach((p,i)=>{
+    const isDone=i<st.ul;
+    const isTarget=i===targetIdx;
+    const fill=isTarget?"#f5b942":isDone?"#10b981":"#4b5563";
+    html+=`<g class="${isTarget?"pulse":""}" style="cursor:${i<=st.ul?"pointer":"default"}" onclick="pickMapStage(${i})">
+      <circle cx="${p.x}" cy="${p.y}" r="${isTarget?9:6.5}" fill="${fill}" stroke="#09090f" stroke-width="2"/>
+      <text x="${p.x}" y="${p.y-11}" text-anchor="middle" fill="#f8fafc" font-size="8.6" font-weight="700">${i+1}.${p.c}</text>
+    </g>`;
+  });
+  svg.innerHTML=html;
+
+  targetStageFromMap=targetIdx;
+  const target=S[targetIdx];
+  landmarkChip.textContent=`🏛️ المعلم / الحي: ${target.lm}`;
+  mapTitle.textContent=isWinFlow?`ختّمت ${S[st.cur].c}! 🏆`:"خريطة بلديات الجزائر العاصمة";
+  mapSub.textContent=isWinFlow?`تم فتح الطريق على الخريطة نحو البلدية الموافقة: ${target.c} (+25 عملة)`:`البلدية الموافقة حالياً: ${target.c}`;
+  mapActionBtn.textContent=`الانتقال إلى ${target.c} ⬅️`;
+  mapModal.style.display="flex";
+}
+
+function openMap(isWinFlow){
+  const target=isWinFlow?Math.min(st.cur+1,S.length-1):st.cur;
+  renderMap(target,isWinFlow);
+}
+function pickMapStage(i){
+  if(i>st.ul)return;
+  targetStageFromMap=i;
+  renderMap(i,false);
+}
+function enterTargetFromMap(){
+  mapModal.style.display="none";
+  st.cur=targetStageFromMap;
+  save();
+  load(st.cur);
 }
 
 function navRender(){
@@ -285,15 +245,16 @@ function navRender(){
 function load(i){
   const x=S[i];found=[];sel=[];coins.textContent=st.c;diff.textContent=x.d;dom.textContent=x.m;
   navRender();
-  const {map,validWords}=buildStageGrid(x);
+  const {map,starters,validWords}=buildStageGrid(x);
   currentWords=validWords;
-  grid.style.gridTemplateColumns=`repeat(${x.k},30px)`;grid.innerHTML="";
+  grid.style.gridTemplateColumns=`repeat(${x.k},31px)`;grid.innerHTML="";
   for(let r=0;r<x.r;r++)for(let c=0;c<x.k;c++){
-    const e=document.createElement("div");e.id=`g_${r}_${c}`;
-    if(map[r+","+c]){e.className="cell act";e.textContent=map[r+","+c];}else e.className="cell empty";
+    const e=document.createElement("div");const key=r+","+c;e.id=`g_${r}_${c}`;
+    if(map[key]){e.className="cell act"+(starters.has(key)?" starter":"");e.textContent=map[key];}
+    else e.className="cell empty";
     grid.appendChild(e);
   }
-  clues.innerHTML=currentWords.map(w=>`<div class="clue" id="q_${encodeURIComponent(w.w)}"><span>• ${w.q} (${w.w.length})</span><span>؟</span></div>`).join("");
+  clues.innerHTML=currentWords.map(w=>`<div class="clue" id="q_${encodeURIComponent(w.w)}"><span>• ${w.q} (${w.w.length})</span><span class="first-badge">يبدأ بـ: ${w.w[0]}</span></div>`).join("");
   const needed=new Set(currentWords.flatMap(w=>w.w.split("")));
   wl=[...new Set([...x.l,...needed])].sort(()=>Math.random()-.5);
   wheelRender();
@@ -301,8 +262,9 @@ function load(i){
 
 function wheelRender(){
   wheel.querySelectorAll(".node").forEach(n=>n.remove());pts=[];
+  const cx=122,cy=122,rad=94;
   for(let i=0;i<wl.length;i++){
-    const a=2*Math.PI*i/wl.length-Math.PI/2,x=103+74*Math.cos(a),y=103+74*Math.sin(a);
+    const a=2*Math.PI*i/wl.length-Math.PI/2,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);
     pts.push({x,y});
     const n=document.createElement("div");n.className="node";n.style.left=x+"px";n.style.top=y+"px";n.textContent=wl[i];wheel.appendChild(n);
   }
@@ -310,14 +272,14 @@ function wheelRender(){
 }
 
 function lines(p){
-  const ctx=cv.getContext("2d");ctx.clearRect(0,0,206,206);if(!sel.length)return;
+  const ctx=cv.getContext("2d");ctx.clearRect(0,0,244,244);if(!sel.length)return;
   ctx.strokeStyle="#f5b942";ctx.lineWidth=6;ctx.lineCap="round";ctx.beginPath();
   sel.forEach((i,j)=>j?ctx.lineTo(pts[i].x,pts[i].y):ctx.moveTo(pts[i].x,pts[i].y));
   if(p)ctx.lineTo(p.x,p.y);ctx.stroke();
 }
 
 const pos=e=>{const r=wheel.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};};
-const hit=p=>pts.forEach((o,i)=>{if(Math.hypot(p.x-o.x,p.y-o.y)<25&&!sel.includes(i)){sel.push(i);tone(440+i*35,.04,"triangle",0.035);ui();}});
+const hit=p=>pts.forEach((o,i)=>{if(Math.hypot(p.x-o.x,p.y-o.y)<24&&!sel.includes(i)){sel.push(i);tone(440+i*35,.04,"triangle",0.035);ui();}});
 const ui=()=>{wheel.querySelectorAll(".node").forEach((n,i)=>n.classList.toggle("sel",sel.includes(i)));const w=sel.map(i=>wl[i]).join("");word.textContent=w;word.classList.toggle("show",!!w);};
 
 wheel.onpointerdown=e=>{drag=true;sel=[];const p=pos(e);hit(p);lines(p);};
@@ -329,10 +291,10 @@ onpointerup=()=>{
   if(m&&!found.includes(w)){
     found.push(w);st.c+=10;coins.textContent=st.c;save();
     tone(660,.11,"sine",0.07);setTimeout(()=>tone(880,.14,"sine",0.07),90);
-    m.p.forEach(([r,c])=>{const el=document.getElementById(`g_${r}_${c}`);el.classList.remove("hint");el.classList.add("rev");});
+    m.p.forEach(([r,c])=>{const el=document.getElementById(`g_${r}_${c}`);el.classList.remove("starter","hint");el.classList.add("rev");});
     const qEl=document.getElementById("q_"+encodeURIComponent(w));
     if(qEl){qEl.className="clue done";qEl.innerHTML=`<span>• ${m.q} (${w.length})</span><span>${w}</span>`;}
-    if(found.length===currentWords.length)setTimeout(winShow,420);
+    if(found.length===currentWords.length)setTimeout(onStageWin,420);
   }
   sel=[];ui();lines();
 };
@@ -340,18 +302,16 @@ onpointerup=()=>{
 function shuffle(){tone(390,.06);wl.sort(()=>Math.random()-.5);wheelRender();}
 function hint(){
   if(st.c<15)return tone(200,.14,"sawtooth",0.05);
-  const u=[...document.querySelectorAll(".act:not(.rev):not(.hint)")];if(!u.length)return;
+  const u=[...document.querySelectorAll(".act:not(.rev):not(.starter):not(.hint)")];if(!u.length)return;
   u[Math.random()*u.length|0].classList.add("hint");st.c-=15;coins.textContent=st.c;save();tone(740,.08);
 }
-function winShow(){
-  const x=S[st.cur],last=st.cur===S.length-1;
-  if(!last&&st.ul===st.cur)st.ul++;st.c+=25;save();coins.textContent=st.c;
+function onStageWin(){
+  const last=st.cur===S.length-1;
+  if(!last&&st.ul===st.cur)st.ul++;
+  st.c+=25;save();coins.textContent=st.c;
   tone(587,.12);setTimeout(()=>tone(784,.12),110);setTimeout(()=>tone(1046,.22),220);
-  wTitle.textContent=`ختّمت ${x.c}! 🏆`;
-  wMsg.textContent=last?"مبروك! ختمت كل 15 بلدية في لعبة من تطوير أسامر عبدالله (+25 عملة).":`انفتح الطريق نحو ${S[st.cur+1].c} (+25 عملة).`;
-  win.style.display="flex";
+  openMap(true);
 }
-function next(){win.style.display="none";st.cur=st.cur<S.length-1?st.cur+1:0;save();load(st.cur);}
 </script>
 </body>
 </html>
