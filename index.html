@@ -10,12 +10,12 @@
 body{margin:0;background:radial-gradient(circle at top,#1c1336,var(--bg) 55%);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center}
 #splash{position:fixed;inset:0;background:radial-gradient(circle at top,#28174f,#08080e 72%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:100}
 .tag{background:rgba(139,92,246,.2);border:1px solid var(--purple);color:#e9d5ff;padding:6px 16px;border-radius:999px;font-size:13px;margin-bottom:14px}
-#splash h1{margin:0 0 10px;color:var(--gold);font-size:1.6rem;line-height:1.45;max-width:430px}
+#splash h1{margin:0 0 10px;color:var(--gold);font-size:1.6rem;line-height:1.45;max-width:440px}
 .dev{color:#ddd6fe;font-weight:700;margin-bottom:14px;font-size:1rem}
-#splash p{color:var(--muted);max-width:390px;line-height:1.65;margin:0 0 24px;font-size:.95rem}
+#splash p{color:var(--muted);max-width:400px;line-height:1.65;margin:0 0 24px;font-size:.95rem}
 .btn{background:linear-gradient(135deg,var(--gold),#d97706);color:#09090f;border:0;padding:12px 26px;border-radius:14px;font-weight:700;font-size:.98rem;cursor:pointer;box-shadow:0 10px 26px rgba(245,185,66,.25)}
 .btn-ghost{background:var(--card2);color:#e5e7eb;border:1px solid #353552;padding:7px 11px;border-radius:10px;font-size:.78rem;cursor:pointer}
-header,nav,.info,.clues,.controls,footer{width:100%;max-width:520px}
+header,nav,.info,.clues,.controls,footer{width:100%;max-width:540px}
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(19,19,31,.94);border-bottom:1px solid #26263a}
 .h-actions{display:flex;gap:6px;align-items:center}
 .coins{background:#241e12;border:1px solid var(--gold);color:var(--gold);padding:4px 10px;border-radius:999px;font-weight:700;font-size:.86rem}
@@ -26,7 +26,7 @@ nav{display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
 .pill.lock{opacity:.42;cursor:not-allowed}
 .info{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;font-size:.84rem}
 .dom{background:rgba(139,92,246,.2);color:#ede9fe;padding:3px 10px;border-radius:8px;font-weight:700}
-.grid-wrap{width:100%;max-width:520px;padding:4px 14px;overflow-x:auto;display:flex;justify-content:center}
+.grid-wrap{width:100%;max-width:540px;padding:4px 14px;overflow-x:auto;display:flex;justify-content:center}
 #grid{display:grid;gap:4px;background:var(--card);padding:9px;border-radius:15px;border:1px solid #26263a}
 .cell{width:31px;height:31px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
 .empty{background:transparent}
@@ -35,29 +35,35 @@ nav{display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
 .hint{background:#332810;border:1.5px solid #fde047;color:#fde047}
 .rev{background:linear-gradient(135deg,var(--purple),#5b21b6);border-color:#c4b5fd;color:#fff}
 .clues{padding:4px 14px}
-.cluesBox{background:var(--card);border:1px solid #26263a;border-radius:14px;padding:8px 12px;font-size:.82rem;max-height:175px;overflow-y:auto}
-.clue{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #252538}
+.cluesBox{background:var(--card);border:1px solid #26263a;border-radius:14px;padding:8px 12px;font-size:.83rem;max-height:185px;overflow-y:auto}
+.clue{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #252538}
 .clue:last-child{border:0}
 .clue.done{color:var(--ok);text-decoration:line-through}
 .first-badge{background:rgba(245,185,66,.16);border:1px solid var(--gold);color:var(--gold);padding:1px 7px;border-radius:6px;font-weight:700;white-space:nowrap}
 #word{min-height:30px;margin:6px 0;padding:2px 16px;border-radius:999px;background:rgba(139,92,246,.22);border:1px solid var(--purple);font-weight:700;font-size:17px;opacity:0;transition:opacity .15s}
 #word.show{opacity:1}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px 12px}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;padding:6px 12px 14px;flex-wrap:wrap}
 .tool{width:50px;height:50px;border-radius:50%;background:var(--card2);border:1px solid #383854;color:var(--gold);font-size:18px;cursor:pointer;flex-shrink:0}
-#wheel{position:relative;width:244px;height:244px;border-radius:50%;background:radial-gradient(circle,#1b1b2c,#11111b);border:2px solid #2f2f49;touch-action:none;flex-shrink:0}
+#wheel{position:relative;width:286px;height:286px;border-radius:50%;background:radial-gradient(circle,#1b1b2c,#11111b);border:2px solid #2f2f49;touch-action:none;flex-shrink:0}
 canvas{position:absolute;inset:0;pointer-events:none}
-.node{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:#25253a;border:2px solid #444468;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2}
+.node{position:absolute;width:42px;height:42px;margin:-21px;border-radius:50%;background:#25253a;border:2px solid #444468;color:#fff;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2}
 .node.sel{background:var(--gold);color:#09090f;border-color:#fff}
 footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}
-.modal{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:20px;text-align:center;max-width:460px;width:100%}
-.modal p{color:#d1d5db;line-height:1.6;font-size:.9rem}
-.map-box{background:#0e0e18;border:1px solid #2a2a42;border-radius:16px;padding:10px;margin:10px 0 14px}
-.landmark-chip{background:#181829;border:1px solid #333352;border-radius:10px;padding:7px 10px;font-size:.82rem;color:#fde68a;margin-bottom:10px}
-.map-legend{display:flex;justify-content:center;gap:14px;font-size:.78rem;color:#cbd5e1;margin-top:6px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:16px;z-index:120}
+.modal{background:var(--card);border:1px solid var(--gold);border-radius:20px;padding:18px;text-align:center;max-width:490px;width:100%}
+.modal p{color:#d1d5db;line-height:1.55;font-size:.88rem}
+.map-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.layer-switch{display:flex;gap:6px}
+.layer-btn{background:#1b1b2c;border:1px solid #3b3b5a;color:#e2e8f0;padding:5px 10px;border-radius:8px;font-size:.76rem;cursor:pointer}
+.layer-btn.on{background:rgba(245,185,66,.18);border-color:var(--gold);color:var(--gold);font-weight:700}
+.map-box{position:relative;background:#0e1624;border:1px solid #2b3a55;border-radius:16px;padding:8px;margin:6px 0 10px}
+.landmark-chip{background:#181829;border:1px solid #333352;border-radius:10px;padding:7px 10px;font-size:.82rem;color:#fde68a;margin-bottom:8px}
+.map-legend{display:flex;justify-content:center;gap:14px;font-size:.76rem;color:#cbd5e1;margin-top:6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
-@keyframes pulseNode{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@keyframes pulseNode{0%,100%{transform:scale(1)}50%{transform:scale(1.24)}}
 .pulse{animation:pulseNode 1.1s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dashMove{to{stroke-dashoffset:-28}}
+.route-anim{animation:dashMove 1.4s linear infinite}
 </style>
 </head>
 <body>
@@ -66,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
   <div class="tag">الجزائر العاصمة • 15 بلدية • خريطة تفاعلية</div>
   <h1>مرحبا بكم في كلمات متقاطعة في الجزائر للجزائر العاصمة</h1>
   <div class="dev">من تطوير أسامر عبدالله</div>
-  <p>انطلق من بلدية <strong>الكاليتوس</strong> وتنقل عبر الخريطة نحو <strong>القصبة</strong> مع حرف أول كتلميح في كل سؤال (الرياضة، الدين، البيئة).</p>
+  <p>انطلق من <strong>الكاليتوس</strong> نحو <strong>القصبة</strong> مع أسئلة واضحة ومراجعة عن الرياضة في الجزائر، الأندية الجزائرية، والدين الإسلامي.</p>
   <button class="btn" onclick="start()">ابدأ اللعب من الكاليتوس</button>
 </div>
 
@@ -91,23 +97,31 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
 
 <div class="controls">
   <button class="tool" title="خلط الحروف" onclick="shuffle()">🔀</button>
-  <div id="wheel"><canvas id="cv" width="244" height="244"></canvas></div>
+  <div id="wheel"><canvas id="cv" width="286" height="286"></canvas></div>
   <button class="tool" title="كشف حرف (15 عملة)" onclick="hint()">💡</button>
 </div>
 
-<footer>من تطوير أسامر عبدالله • الرياضة • الدين • البيئة</footer>
+<footer>من تطوير أسامر عبدالله • الرياضة الجزائرية • الأندية • الدين الإسلامي</footer>
 
 <div class="overlay" id="mapModal">
   <div class="modal">
-    <h3 id="mapTitle" style="color:var(--gold);margin:0 0 4px">خريطة بلديات الجزائر العاصمة</h3>
-    <p id="mapSub" style="margin:0 0 6px"></p>
-    <div class="landmark-chip" id="landmarkChip">🏛️ المعلم: —</div>
+    <div class="map-top">
+      <div style="text-align:right">
+        <h3 id="mapTitle" style="color:var(--gold);margin:0;font-size:1.05rem">خريطة الانتقال - الجزائر العاصمة</h3>
+        <div id="mapSub" style="color:#cbd5e1;font-size:.8rem"></div>
+      </div>
+      <div class="layer-switch">
+        <button class="layer-btn on" id="btnRoad" onclick="setLayer('road')">🗺️ خريطة</button>
+        <button class="layer-btn" id="btnSat" onclick="setLayer('sat')">🛰️ قمر صناعي</button>
+      </div>
+    </div>
+    <div class="landmark-chip" id="landmarkChip">📍 المسار: —</div>
     <div class="map-box">
-      <svg id="algerMap" viewBox="0 0 440 245" width="100%" height="225"></svg>
+      <svg id="algerMap" viewBox="0 0 460 250" width="100%" height="230"></svg>
       <div class="map-legend">
         <span><i class="dot" style="background:#10b981"></i>مختومة</span>
-        <span><i class="dot" style="background:#f5b942"></i>البلدية الموافقة</span>
-        <span><i class="dot" style="background:#4b5563"></i>مغلقة</span>
+        <span><i class="dot" style="background:#f5b942"></i>الوجهة الموافقة</span>
+        <span><i class="dot" style="background:#64748b"></i>قادمة</span>
       </div>
     </div>
     <button class="btn" id="mapActionBtn" onclick="enterTargetFromMap()">الانتقال إلى البلدية الموافقة</button>
@@ -117,7 +131,7 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
 <div class="overlay" id="infoModal">
   <div class="modal">
     <h3 style="color:var(--gold);margin-top:0">كلمات متقاطعة في الجزائر</h3>
-    <p><strong>المنطقة:</strong> الجزائر العاصمة (15 بلدية من الكاليتوس إلى القصبة)<br><strong>من تطوير:</strong> أسامر عبدالله<br><strong>المحتوى:</strong> 5 أسئلة لكل بلدية في الرياضة والدين والبيئة</p>
+    <p><strong>المنطقة:</strong> الجزائر العاصمة (15 بلدية من الكاليتوس إلى القصبة)<br><strong>من تطوير:</strong> أسامر عبدالله<br><strong>المواضيع:</strong> الرياضة في الجزائر، الأندية الجزائرية، الدين الإسلامي</p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
       <button class="btn-ghost" onclick="resetGame()">إعادة ضبط التقدم</button>
       <button class="btn" style="padding:9px 20px" onclick="closeInfo()">إغلاق</button>
@@ -126,7 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:.76rem;padding:2px 14px 16
 </div>
 
 <script>
-let audioCtx=null, soundOn=true;
+let audioCtx=null, soundOn=true, mapLayer="road";
 function tone(freq,dur,type="sine",gainVal=0.06){
   if(!soundOn)return;
   try{
@@ -143,21 +157,111 @@ function tone(freq,dur,type="sine",gainVal=0.06){
 function toggleSound(){soundOn=!soundOn;sndBtn.textContent=soundOn?"🔊":"🔇";if(soundOn)tone(660,.08);}
 
 const S=[
-  {c:"الكاليتوس",lm:"حي الكاليتوس ومحيطه",x:370,y:186,d:"1/15 سهل جداً",m:"⚽ الرياضة",r:7,k:7,l:["هـ","د","ف","و","ز","ك","أ","س","م","ر","ى","ل","ع","ب"],w:[{w:"هدف",q:"تسجيل الكرة داخل المرمى",r:1,c:1,dir:"h"},{w:"فوز",q:"الانتصار في المباراة",r:1,c:3,dir:"v"},{w:"كأس",q:"جائزة بطل الدورة",r:3,c:1,dir:"h"},{w:"مرمى",q:"إطار تسجيل الأهداف",r:1,c:1,dir:"v"},{w:"ملعب",q:"ميدان إجراء اللقاءات",r:5,c:1,dir:"h"}]},
-  {c:"الحراش",lm:"وادي الحراش والجسر القديم",x:348,y:154,d:"2/15 سهل",m:"🕌 الدين",r:7,k:7,l:["ص","و","م","س","ج","د","ز","ك","ا","ة","ق","ر","ن"],w:[{w:"صوم",q:"الركن الرابع في رمضان",r:1,c:2,dir:"h"},{w:"مسجد",q:"بيت الصلاة الجماعية",r:1,c:4,dir:"v"},{w:"سجود",q:"أقرب حال العبد لربه",r:3,c:2,dir:"h"},{w:"قرآن",q:"كتاب الله المنزل",r:1,c:2,dir:"v"},{w:"زكاة",q:"حق الفقراء الواجب",r:5,c:2,dir:"h"}]},
-  {c:"براقي",lm:"المساحات الخضراء ببراقي",x:396,y:210,d:"3/15 سهل/متوسط",m:"🌿 البيئة",r:7,k:7,l:["ش","م","س","ا","ء","هـ","و","غ","ب","ة","ت","ر"],w:[{w:"شمس",q:"مصدر الضوء الطبيعي",r:1,c:1,dir:"h"},{w:"ماء",q:"أساس الحياة على الأرض",r:1,c:2,dir:"v"},{w:"هواء",q:"الغلاف الغازي للتنفس",r:3,c:1,dir:"h"},{w:"غابة",q:"تجمع كثيف للأشجار",r:1,c:1,dir:"v"},{w:"تربة",q:"طبقة نمو الجذور",r:5,c:1,dir:"h"}]},
-  {c:"بئر توتة",lm:"ساحة بئر توتة",x:320,y:214,d:"4/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ح","ك","م","ر","ض","ل","ق","ب","ت","د","ي"],w:[{w:"حكم",q:"يدير المباراة بالقانون",r:1,c:2,dir:"h"},{w:"مرض",q:"سبب غياب اللاعب",r:1,c:4,dir:"v"},{w:"تدريب",q:"تحضير بدني وفني",r:3,c:1,dir:"h"},{w:"لقب",q:"تتويج نهاية الموسم",r:1,c:2,dir:"v"},{w:"بدني",q:"جانب اللياقة والقوة",r:5,c:1,dir:"h"}]},
-  {c:"باب علي",lm:"وسط باب علي التاريخي",x:298,y:178,d:"5/15 متوسط",m:"🕌 الدين",r:7,k:7,l:["ق","ل","ب","ر","ح","م","ة","ن","و","إ","س","ا"],w:[{w:"قلب",q:"محل الإيمان والتقوى",r:1,c:1,dir:"h"},{w:"بر",q:"إحسان وطاعة شاملة",r:1,c:3,dir:"v"},{w:"رحمة",q:"صفة من صفات الله",r:3,c:1,dir:"h"},{w:"إحسان",q:"إتقان العبادة والعمل",r:1,c:1,dir:"v"},{w:"سنة",q:"هدي النبي ﷺ",r:5,c:1,dir:"h"}]},
-  {c:"القبة",lm:"مرتفعات القبة والملعب",x:312,y:132,d:"6/15 متوسط",m:"⚽ الرياضة",r:7,k:7,l:["ل","ق","ب","ط","هـ","ج","و","م","ن","ا","ف","س"],w:[{w:"لقب",q:"تتويج البطولة",r:1,c:2,dir:"h"},{w:"بطل",q:"متصدر النهائي",r:1,c:4,dir:"v"},{w:"هجوم",q:"خط الضغط وتسجيل الأهداف",r:3,c:1,dir:"h"},{w:"منافس",q:"خصم في البطولة",r:1,c:2,dir:"v"},{w:"دفاع",q:"حماية المرمى",r:5,c:1,dir:"h"}]},
-  {c:"حسين داي",lm:"كورنيش وميناء حسين داي",x:282,y:116,d:"7/15 متوسط/صعب",m:"🌿 البيئة",r:7,k:7,l:["ب","ح","ر","م","د","س","ا","ح","ل","ت","ن","ظ","ي","ف"],w:[{w:"بحر",q:"يحد الساحل شمالاً",r:1,c:1,dir:"h"},{w:"ردم",q:"طمر يضر الساحل",r:1,c:3,dir:"v"},{w:"ساحل",q:"شريط التماس مع البحر",r:3,c:1,dir:"h"},{w:"نظيف",q:"خالٍ من النفايات",r:1,c:1,dir:"v"},{w:"موج",q:"حركة مياه البحر",r:5,c:1,dir:"h"}]},
-  {c:"باب الواد",lm:"ساحة الشهداء وباب الواد",x:218,y:78,d:"8/15 صعب",m:"🕌 الدين",r:7,k:7,l:["ت","و","ب","ة","ر","ذ","ك","ر","ص","ب","ي","ق","ن"],w:[{w:"توبة",q:"رجوع صادق إلى الله",r:1,c:1,dir:"h"},{w:"بر",q:"إحسان شامل",r:1,c:3,dir:"v"},{w:"ذكر",q:"تسبيح واستحضار القلب",r:3,c:1,dir:"h"},{w:"صبر",q:"ثبات عند الابتلاء",r:1,c:1,dir:"v"},{w:"يقين",q:"طمأنينة الإيمان",r:5,c:1,dir:"h"}]},
-  {c:"المحمدية",lm:"خليج وواجهة المحمدية",x:412,y:132,d:"9/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["ت","و","ا","ز","ن","ب","ط","ع","م","ل","ي","ء"],w:[{w:"توازن",q:"اتزان النظام البيئي",r:1,c:1,dir:"h"},{w:"نبات",q:"منتج للأكسجين",r:1,c:5,dir:"v"},{w:"طاقة",q:"قدرة تشغيل مستدامة",r:3,c:1,dir:"h"},{w:"بيئي",q:"مرتبط بالوسط الطبيعي",r:1,c:1,dir:"v"},{w:"عالم",q:"محيط الكائنات الحية",r:5,c:1,dir:"h"}]},
-  {c:"سحاولة",lm:"الحديقة الكبرى بسحاولة",x:252,y:210,d:"10/15 صعب",m:"⚽ الرياضة",r:7,k:7,l:["ر","ي","ا","ض","ة","أ","ء","ت","ح","د","ع","ز","م"],w:[{w:"رياضة",q:"نشاط بدني وعقلي",r:1,c:1,dir:"h"},{w:"أداء",q:"مستوى اللاعب",r:1,c:3,dir:"v"},{w:"تحدي",q:"مواجهة صعبة في الميدان",r:3,c:1,dir:"h"},{w:"عزم",q:"إصرار على الفوز",r:1,c:1,dir:"v"},{w:"روح",q:"حماس جماعي",r:5,c:1,dir:"h"}]},
-  {c:"بوزريعة",lm:"غابة ومنتزه بوزريعة",x:164,y:122,d:"11/15 صعب",m:"🌿 البيئة",r:7,k:7,l:["غ","ا","ب","ة","ت","ر","ح","م","ي","ة","ظ","ل"],w:[{w:"غابة",q:"درع ضد التصحر",r:1,c:1,dir:"h"},{w:"تراب",q:"مكون للغطاء النباتي",r:1,c:3,dir:"v"},{w:"حماية",q:"صون الموارد الطبيعية",r:3,c:1,dir:"h"},{w:"ظل",q:"تلطيف حرارة الجو",r:1,c:1,dir:"v"},{w:"أرض",q:"موطن الحياة",r:5,c:1,dir:"h"}]},
-  {c:"المدنية",lm:"مقام الشهيد والمدنية",x:252,y:140,d:"12/15 صعب جداً",m:"🕌 الدين",r:7,k:7,l:["أ","م","ا","ن","ة","و","ر","ع","د","ل","ح","ق"],w:[{w:"أمانة",q:"مسؤولية أخلاقية عظيمة",r:1,c:1,dir:"h"},{w:"نور",q:"هداية وبصيرة",r:1,c:4,dir:"v"},{w:"عدل",q:"إنصاف بين الناس",r:3,c:1,dir:"h"},{w:"حق",q:"ثابت لا يتغير",r:1,c:1,dir:"v"},{w:"صدق",q:"مطابقة القول للواقع",r:5,c:1,dir:"h"}]},
-  {c:"الأبيار",lm:"مرتفعات الأبيار",x:208,y:140,d:"13/15 صعب جداً",m:"⚽ الرياضة",r:7,k:7,l:["ت","ك","ي","أ","س","ن","ض","ب","ا","ط","ل","ع"],w:[{w:"تكتيك",q:"خطة المدرب الذكية",r:1,c:1,dir:"h"},{w:"كأس",q:"لقب إقصائي",r:1,c:5,dir:"v"},{w:"ضغط",q:"افتكاك مبكر للكرة",r:3,c:1,dir:"h"},{w:"بطل",q:"متوج باللقب",r:1,c:1,dir:"v"},{w:"لعب",q:"ممارسة رياضية",r:5,c:1,dir:"h"}]},
-  {c:"بولوغين",lm:"نوتردام دافريك وبولوغين",x:176,y:78,d:"14/15 صعب جداً",m:"🌿 البيئة",r:7,k:7,l:["ت","ن","و","ع","ي","م","ا","خ","ب","ح","ر"],w:[{w:"تنوع",q:"غنى الكائنات الحية",r:1,c:1,dir:"h"},{w:"عين",q:"منبع مائي طبيعي",r:1,c:4,dir:"v"},{w:"مناخ",q:"نمط الطقس طويل الأمد",r:3,c:1,dir:"h"},{w:"بحر",q:"مسطح مائي مالح",r:1,c:1,dir:"v"},{w:"هواء",q:"عنصر التنفس",r:5,c:1,dir:"h"}]},
-  {c:"القصبة",lm:"جامع كتشاوة والقصبة العتيقة",x:244,y:94,d:"15/15 الختام",m:"🕌 الدين",r:7,k:8,l:["ا","س","ت","ق","ا","م","ة","ج","د","إ","خ","ل","ص"],w:[{w:"استقامة",q:"الثبات على الحق",r:1,c:1,dir:"h"},{w:"مجد",q:"رفعة خالدة",r:1,c:6,dir:"v"},{w:"إخلاص",q:"تجريد العمل لله",r:3,c:1,dir:"h"},{w:"أمل",q:"حسن ظن بالله",r:1,c:1,dir:"v"},{w:"تقوى",q:"خشية الله ومراقبته",r:5,c:1,dir:"h"}]}
+  {c:"الكاليتوس",lm:"انطلاق المسار • الكاليتوس",x:385,y:192,d:"1/15 سهل",m:"⚽ الأندية الجزائرية",r:7,k:7,l:["ا","ت","ح","ا","د","م","و","ل","و","د","ي","ة","ن","ص","ر"],w:[
+    {w:"اتحاد",q:"نصف اسم نادي اتحاد العاصمة (سوسطارة)",r:1,c:1,dir:"h"},
+    {w:"مولودية",q:"نصف اسم نادي مولودية الجزائر (العميد)",r:1,c:1,dir:"v"},
+    {w:"نصر",q:"لقب يرتبط بالانتصار في الديربي",r:3,c:1,dir:"h"},
+    {w:"دوري",q:"بطولة تجمع الأندية الجزائرية",r:1,c:4,dir:"v"},
+    {w:"ملعب",q:"مكان لعب مباريات البطولة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"الحراش",lm:"وادي الحراش • محطة 2",x:362,y:158,d:"2/15 سهل",m:"🕌 الدين الإسلامي",r:7,k:7,l:["ص","ل","ا","ة","ز","ك","ا","ة","ق","ر","آ","ن","ح","ج"],w:[
+    {w:"صلاة",q:"الركن الثاني من أركان الإسلام",r:1,c:1,dir:"h"},
+    {w:"زكاة",q:"ركن مالي واجب للفقراء",r:1,c:1,dir:"v"},
+    {w:"قرآن",q:"الكتاب السماوي للمسلمين",r:3,c:1,dir:"h"},
+    {w:"حج",q:"ركن الإسلام لمن استطاع إليه سبيلاً",r:1,c:4,dir:"v"},
+    {w:"صوم",q:"الامتناع عن المفطرات في رمضان",r:5,c:1,dir:"h"}
+  ]},
+  {c:"براقي",lm:"ملعب نيلسون مانديلا • براقي",x:412,y:212,d:"3/15 سهل",m:"🏅 الرياضة في الجزائر",r:7,k:7,l:["ذ","ه","ب","ي","ة","ف","ض","ي","ة","ع","د","و","س","ب"],w:[
+    {w:"ذهبية",q:"لون الميدالية الأولى في الأولمبياد",r:1,c:1,dir:"h"},
+    {w:"عدو",q:"رياضة سباقات الجري مثل 800 متر",r:1,c:1,dir:"v"},
+    {w:"سباق",q:"منافسة لقطع مسافة بأسرع وقت",r:3,c:1,dir:"h"},
+    {w:"بطل",q:"الفائز بالمركز الأول في البطولة",r:1,c:4,dir:"v"},
+    {w:"فوز",q:"تحقيق الانتصار في المنافسة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"بئر توتة",lm:"محور الجنوب • بئر توتة",x:330,y:216,d:"4/15 متوسط",m:"⚽ الأندية الجزائرية",r:7,k:7,l:["ش","ب","ا","ب","و","ف","ا","ق","ك","أ","س","ت","د"],w:[
+    {w:"شباب",q:"بداية اسم نادي بلوزداد وقسنطينة",r:1,c:1,dir:"h"},
+    {w:"وفاق",q:"بداية اسم نادي سطيف العريق",r:1,c:1,dir:"v"},
+    {w:"كأس",q:"لقب كأس الجمهورية الجزائرية",r:3,c:1,dir:"h"},
+    {w:"هدف",q:"ما يسجل لتجاوز المنافس",r:1,c:4,dir:"v"},
+    {w:"مدرب",q:"من يضع خطة الفريق",r:5,c:1,dir:"h"}
+  ]},
+  {c:"باب علي",lm:"وسط العاصمة • باب علي",x:308,y:180,d:"5/15 متوسط",m:"🕌 الدين الإسلامي",r:7,k:7,l:["إ","ي","م","ا","ن","ت","ق","و","ى","ر","ح","م","ة","ب"],w:[
+    {w:"إيمان",q:"تصديق القلب وعمل الجوارح",r:1,c:1,dir:"h"},
+    {w:"تقوى",q:"خشية الله والالتزام بأمره",r:1,c:1,dir:"v"},
+    {w:"رحمة",q:"صفة من صفات الله الواسعة",r:3,c:1,dir:"h"},
+    {w:"بر",q:"اسم جامع للخير والطاعة",r:1,c:4,dir:"v"},
+    {w:"ذكر",q:"تسبيح الله واستحضاره",r:5,c:1,dir:"h"}
+  ]},
+  {c:"القبة",lm:"مرتفعات القبة • محطة 6",x:322,y:134,d:"6/15 متوسط",m:"⚽ الأندية الجزائرية",r:7,k:7,l:["ش","ب","ي","ب","ة","ج","م","ه","و","ر","د","ر","ب"],w:[
+    {w:"شبيبة",q:"بداية اسم نادي القبائل والأبيار",r:1,c:1,dir:"h"},
+    {w:"جمهور",q:"الأنصار الذين يساندون النادي",r:1,c:1,dir:"v"},
+    {w:"ديربي",q:"مباراة قمة بين فريقين من نفس المدينة",r:3,c:1,dir:"h"},
+    {w:"لقب",q:"بطولة يتوج بها الفريق",r:1,c:4,dir:"v"},
+    {w:"هجوم",q:"خط اللاعبين المكلف بالتسجيل",r:5,c:1,dir:"h"}
+  ]},
+  {c:"حسين داي",lm:"كورنيش حسين داي • محطة 7",x:290,y:116,d:"7/15 متوسط",m:"🏅 الرياضة في الجزائر",r:7,k:7,l:["م","و","ن","د","ي","ا","ل","خ","ض","ر","ن","ج","م"],w:[
+    {w:"مونديال",q:"كأس العالم لكرة القدم",r:1,c:1,dir:"h"},
+    {w:"خضر",q:"لقب معروف للمنتخب الجزائري",r:1,c:1,dir:"v"},
+    {w:"نجم",q:"اللاعب الأبرز في التشكيلة",r:3,c:1,dir:"h"},
+    {w:"كرة",q:"الأداة الأساسية في القدم واليد",r:1,c:4,dir:"v"},
+    {w:"تأهل",q:"بلوغ الدور التالي في البطولة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"باب الواد",lm:"ساحة الشهداء وباب الواد",x:222,y:76,d:"8/15 صعب",m:"🕌 الدين الإسلامي",r:7,k:7,l:["ت","و","ب","ة","ص","ب","ر","س","ج","د","ة","ع","ل"],w:[
+    {w:"توبة",q:"الرجوع إلى الله بالندم والاستغفار",r:1,c:1,dir:"h"},
+    {w:"صبر",q:"الثبات عند البلاء والطاعة",r:1,c:1,dir:"v"},
+    {w:"سجدة",q:"ركن يتكرر مرتين في كل ركعة",r:3,c:1,dir:"h"},
+    {w:"عدل",q:"الإنصاف وإعطاء كل ذي حق حقه",r:1,c:4,dir:"v"},
+    {w:"دعاء",q:"مناجاة الله وطلب الخير منه",r:5,c:1,dir:"h"}
+  ]},
+  {c:"المحمدية",lm:"خليج المحمدية • محطة 9",x:428,y:134,d:"9/15 صعب",m:"⚽ الأندية الجزائرية",r:7,k:7,l:["إ","ف","ر","ي","ق","ي","ا","س","و","ب","ر","ت","ا"],w:[
+    {w:"إفريقيا",q:"القارة التي تقام فيها رابطة الأبطال",r:1,c:1,dir:"h"},
+    {w:"سوبر",q:"كأس تجمع بطلي القارة",r:1,c:1,dir:"v"},
+    {w:"تتويج",q:"رفع الكأس بعد الفوز بالنهائي",r:3,c:1,dir:"h"},
+    {w:"نادي",q:"مؤسسة رياضية ذات ألقاب",r:1,c:4,dir:"v"},
+    {w:"فريق",q:"مجموعة اللاعبين داخل الميدان",r:5,c:1,dir:"h"}
+  ]},
+  {c:"سحاولة",lm:"الحديقة الكبرى • سحاولة",x:256,y:212,d:"10/15 صعب",m:"🏅 الرياضة في الجزائر",r:7,k:7,l:["ج","م","ب","ا","ز","م","ل","ا","ك","م","ة","ح","ر"],w:[
+    {w:"جمباز",q:"رياضة حركات وتوازن توجت فيها الجزائر",r:1,c:1,dir:"h"},
+    {w:"ملاكمة",q:"رياضة قتالية بحلبة وقفازات",r:1,c:1,dir:"v"},
+    {w:"حكام",q:"طاقم التحكيم في المباريات",r:3,c:1,dir:"h"},
+    {w:"أمل",q:"تفاؤل الجيل الصاعد",r:1,c:4,dir:"v"},
+    {w:"روح",q:"حماس وتضامن المجموعة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"بوزريعة",lm:"أعالي بوزريعة • محطة 11",x:164,y:122,d:"11/15 صعب",m:"🕌 الدين الإسلامي",r:7,k:7,l:["أ","م","ا","ن","ة","ص","د","ق","ي","ق","ي","ن","ن","و"],w:[
+    {w:"أمانة",q:"حفظ الحقوق وأداء المسؤولية",r:1,c:1,dir:"h"},
+    {w:"صدق",q:"قول الحق وموافقة الواقع",r:1,c:1,dir:"v"},
+    {w:"يقين",q:"علم راسخ لا يخالطه شك",r:3,c:1,dir:"h"},
+    {w:"نور",q:"هداية وبصيرة في القلب",r:1,c:4,dir:"v"},
+    {w:"شكر",q:"الاعتراف بنعمة الله والثناء عليه",r:5,c:1,dir:"h"}
+  ]},
+  {c:"المدنية",lm:"مقام الشهيد • المدنية",x:258,y:140,d:"12/15 صعب جداً",m:"⚽ الأندية الجزائرية",r:7,k:7,l:["ع","ا","ص","م","ة","د","ف","ا","ع","ت","ك","ت","ي"],w:[
+    {w:"عاصمة",q:"تضم أندية مثل الاتحاد والمولودية والشباب",r:1,c:1,dir:"h"},
+    {w:"دفاع",q:"الخط المسؤول عن حماية المرمى",r:1,c:1,dir:"v"},
+    {w:"تكتيك",q:"أسلوب اللعب الذي يختاره الجهاز الفني",r:3,c:1,dir:"h"},
+    {w:"مجد",q:"تاريخ حافل بالبطولات",r:1,c:4,dir:"v"},
+    {w:"عزم",q:"إصرار اللاعبين حتى الصافرة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"الأبيار",lm:"مرتفعات الأبيار • محطة 13",x:210,y:140,d:"13/15 صعب جداً",m:"🏅 الرياضة في الجزائر",r:7,k:7,l:["أ","ل","ع","ا","ب","ر","ك","ض","ح","ل","م","ة","ت"],w:[
+    {w:"ألعاب",q:"تظاهرة متعددة الرياضات كالأولمبياد",r:1,c:1,dir:"h"},
+    {w:"ركض",q:"الركض السريع في مضمار القوى",r:1,c:1,dir:"v"},
+    {w:"حلم",q:"طموح التتويج القاري والعالمي",r:3,c:1,dir:"h"},
+    {w:"عزم",q:"قوة الإرادة في التدريب",r:1,c:4,dir:"v"},
+    {w:"ميدان",q:"ساحة التنافس الرياضي",r:5,c:1,dir:"h"}
+  ]},
+  {c:"بولوغين",lm:"نوتردام دافريك • بولوغين",x:176,y:76,d:"14/15 صعب جداً",m:"🕌 الدين الإسلامي",r:7,k:7,l:["إ","ح","س","ا","ن","ت","س","ب","ي","ح","ع","ف","و"],w:[
+    {w:"إحسان",q:"أن تعبد الله كأنك تراه",r:1,c:1,dir:"h"},
+    {w:"تسبيح",q:"تنزيه الله وتقديسه",r:1,c:1,dir:"v"},
+    {w:"عفو",q:"تجاوز عن الزلات ومسامحة",r:3,c:1,dir:"h"},
+    {w:"أجر",q:"الثواب عند الله على العمل الصالح",r:1,c:4,dir:"v"},
+    {w:"فلاح",q:"الفوز والنجاح في الدنيا والآخرة",r:5,c:1,dir:"h"}
+  ]},
+  {c:"القصبة",lm:"الختام • القصبة العتيقة",x:252,y:92,d:"15/15 الختام",m:"🕌 الدين والرياضة",r:7,k:8,l:["ا","س","ت","ق","ا","م","ة","م","س","ج","د","ب","ط","ل"],w:[
+    {w:"استقامة",q:"الثبات على الحق والمنهج الصحيح",r:1,c:1,dir:"h"},
+    {w:"مسجد",q:"بيت الله للصلاة والاجتماع",r:1,c:1,dir:"v"},
+    {w:"بطولة",q:"منافسة كروية تُحسم باللقب",r:3,c:1,dir:"h"},
+    {w:"قوة",q:"قوة المؤمن والرياضي معاً",r:1,c:4,dir:"v"},
+    {w:"تاج",q:"رمز التتويج في نهاية الرحلة",r:5,c:1,dir:"h"}
+  ]}
 ];
 
 function buildStageGrid(stage){
@@ -177,7 +281,7 @@ function buildStageGrid(stage){
   return {map,starters,validWords};
 }
 
-const KEY="alger_cw_assameur_v5";
+const KEY="alger_cw_assameur_v7";
 let st=JSON.parse(localStorage.getItem(KEY))||{cur:0,ul:0,c:80};
 let found=[],wl=[],sel=[],drag=false,pts=[],currentWords=[],targetStageFromMap=0;
 const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
@@ -186,20 +290,35 @@ const openInfo=()=>infoModal.style.display="flex";
 const closeInfo=()=>infoModal.style.display="none";
 function resetGame(){st={cur:0,ul:0,c:80};save();closeInfo();load(0);}
 
-function renderMap(targetIdx, isWinFlow){
+function setLayer(layer){
+  mapLayer=layer;
+  btnRoad.classList.toggle("on",layer==="road");
+  btnSat.classList.toggle("on",layer==="sat");
+  renderMap(targetStageFromMap, false, true);
+}
+
+function renderMap(targetIdx, isWinFlow, keepMsg){
   const svg=document.getElementById("algerMap");
-  let html=`<rect x="0" y="0" width="440" height="245" rx="14" fill="#10182b"/><path d="M0,45 Q130,25 260,42 T440,38 L440,0 L0,0 Z" fill="#173256" opacity=".65"/><text x="220" y="24" text-anchor="middle" fill="#93c5fd" font-size="11">البحر الأبيض المتوسط • خريطة الجزائر العاصمة</text>`;
+  const isSat=mapLayer==="sat";
+  let html=`
+    <rect x="0" y="0" width="460" height="250" rx="14" fill="${isSat?"#16221c":"#0f1b2d"}"/>
+    <path d="M0,48 Q140,24 280,44 T460,36 L460,0 L0,0 Z" fill="${isSat?"#12384a":"#183b66"}"/>
+    <path d="M120,250 Q230,145 460,120 L460,250 Z" fill="${isSat?"#1e3326":"#16263a"}" opacity=".7"/>
+    <text x="230" y="23" text-anchor="middle" fill="#bae6fd" font-size="11">البحر الأبيض المتوسط • ${isSat?"عرض القمر الصناعي":"خريطة المسارات"}</text>
+  `;
   for(let i=0;i<S.length-1;i++){
     const a=S[i],b=S[i+1];
     const doneEdge=i<st.ul;
-    html+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${doneEdge?"#10b981":"#334155"}" stroke-width="2.2" stroke-dasharray="${doneEdge?"":"4,4"}"/>`;
+    const activeEdge=i===targetIdx-1;
+    html+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${doneEdge?"#10b981":activeEdge?"#f5b942":"#475569"}" stroke-width="${activeEdge?3.2:2.2}" stroke-dasharray="${activeEdge?"7,5":doneEdge?"":"4,4"}" class="${activeEdge?"route-anim":""}"/>`;
   }
   S.forEach((p,i)=>{
     const isDone=i<st.ul;
     const isTarget=i===targetIdx;
-    const fill=isTarget?"#f5b942":isDone?"#10b981":"#4b5563";
+    const fill=isTarget?"#f5b942":isDone?"#10b981":"#64748b";
     html+=`<g class="${isTarget?"pulse":""}" style="cursor:${i<=st.ul?"pointer":"default"}" onclick="pickMapStage(${i})">
-      <circle cx="${p.x}" cy="${p.y}" r="${isTarget?9:6.5}" fill="${fill}" stroke="#09090f" stroke-width="2"/>
+      ${isTarget?`<circle cx="${p.x}" cy="${p.y}" r="14" fill="rgba(245,185,66,.22)"/>`:""}
+      <circle cx="${p.x}" cy="${p.y}" r="${isTarget?8.5:6.5}" fill="${fill}" stroke="#09090f" stroke-width="2"/>
       <text x="${p.x}" y="${p.y-11}" text-anchor="middle" fill="#f8fafc" font-size="8.6" font-weight="700">${i+1}.${p.c}</text>
     </g>`;
   });
@@ -207,21 +326,23 @@ function renderMap(targetIdx, isWinFlow){
 
   targetStageFromMap=targetIdx;
   const target=S[targetIdx];
-  landmarkChip.textContent=`🏛️ المعلم / الحي: ${target.lm}`;
-  mapTitle.textContent=isWinFlow?`ختّمت ${S[st.cur].c}! 🏆`:"خريطة بلديات الجزائر العاصمة";
-  mapSub.textContent=isWinFlow?`تم فتح الطريق على الخريطة نحو البلدية الموافقة: ${target.c} (+25 عملة)`:`البلدية الموافقة حالياً: ${target.c}`;
+  landmarkChip.textContent=`📍 ${target.lm} • ${target.m}`;
+  if(!keepMsg){
+    mapTitle.textContent=isWinFlow?`ختّمت ${S[st.cur].c}! 🏆`:"خريطة الانتقال - الجزائر العاصمة";
+    mapSub.textContent=isWinFlow?`الانتقال التلقائي على الخريطة نحو ${target.c} (+25 عملة)`:`الوجهة الموافقة: ${target.c}`;
+  }
   mapActionBtn.textContent=`الانتقال إلى ${target.c} ⬅️`;
   mapModal.style.display="flex";
 }
 
 function openMap(isWinFlow){
   const target=isWinFlow?Math.min(st.cur+1,S.length-1):st.cur;
-  renderMap(target,isWinFlow);
+  renderMap(target,isWinFlow,false);
 }
 function pickMapStage(i){
   if(i>st.ul)return;
   targetStageFromMap=i;
-  renderMap(i,false);
+  renderMap(i,false,false);
 }
 function enterTargetFromMap(){
   mapModal.style.display="none";
@@ -260,19 +381,50 @@ function load(i){
   wheelRender();
 }
 
+function addNode(x,y,ch){
+  const n=document.createElement("div");
+  n.className="node";
+  n.style.left=x+"px";
+  n.style.top=y+"px";
+  n.textContent=ch;
+  wheel.appendChild(n);
+}
+
 function wheelRender(){
-  wheel.querySelectorAll(".node").forEach(n=>n.remove());pts=[];
-  const cx=122,cy=122,rad=94;
-  for(let i=0;i<wl.length;i++){
-    const a=2*Math.PI*i/wl.length-Math.PI/2,x=cx+rad*Math.cos(a),y=cy+rad*Math.sin(a);
-    pts.push({x,y});
-    const n=document.createElement("div");n.className="node";n.style.left=x+"px";n.style.top=y+"px";n.textContent=wl[i];wheel.appendChild(n);
+  wheel.querySelectorAll(".node").forEach(n=>n.remove());
+  pts=[];
+  const cx=143, cy=143;
+  const useRings = wl.length > 10;
+
+  if(!useRings){
+    const rad=112;
+    for(let i=0;i<wl.length;i++){
+      const a=2*Math.PI*i/wl.length - Math.PI/2;
+      const x=cx + rad*Math.cos(a), y=cy + rad*Math.sin(a);
+      pts.push({x,y});
+      addNode(x,y,wl[i]);
+    }
+  }else{
+    const outerCount = Math.ceil(wl.length * 0.65);
+    const innerCount = wl.length - outerCount;
+    for(let i=0;i<outerCount;i++){
+      const a=2*Math.PI*i/outerCount - Math.PI/2;
+      const x=cx + 114*Math.cos(a), y=cy + 114*Math.sin(a);
+      pts.push({x,y});
+      addNode(x,y,wl[i]);
+    }
+    for(let i=0;i<innerCount;i++){
+      const a=2*Math.PI*i/innerCount - Math.PI/2 + (Math.PI/innerCount);
+      const x=cx + 62*Math.cos(a), y=cy + 62*Math.sin(a);
+      pts.push({x,y});
+      addNode(x,y,wl[outerCount+i]);
+    }
   }
   lines();
 }
 
 function lines(p){
-  const ctx=cv.getContext("2d");ctx.clearRect(0,0,244,244);if(!sel.length)return;
+  const ctx=cv.getContext("2d");ctx.clearRect(0,0,286,286);if(!sel.length)return;
   ctx.strokeStyle="#f5b942";ctx.lineWidth=6;ctx.lineCap="round";ctx.beginPath();
   sel.forEach((i,j)=>j?ctx.lineTo(pts[i].x,pts[i].y):ctx.moveTo(pts[i].x,pts[i].y));
   if(p)ctx.lineTo(p.x,p.y);ctx.stroke();
