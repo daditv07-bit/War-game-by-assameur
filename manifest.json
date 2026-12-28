@@ -1,8 +1,9 @@
 {
   "name": "كلمات الجزائر العاصمة",
   "short_name": "كلمات الجزائر",
-  "description": "لعبة كلمات متقاطعة لبلديات العاصمة.",
+  "description": "لعبة كلمات متقاطعة مستوحاة من بلديات الجزائر العاصمة.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1a1a1a",
   "theme_color": "#4a148c",
@@ -10,14 +11,15 @@
   "lang": "ar-DZ",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./icon-192.png.jpg",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./icon-512.png.jpg",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ]
 }
